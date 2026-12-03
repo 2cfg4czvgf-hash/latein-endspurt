@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Latein-Endspurt</title>
+<meta name="theme-color" content="#f1ede6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Endspurt">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ruhig, edel, warm – wie eine hochwertige Lern-App
+   IDEA: ein Lernheft auf warmem Papier: Übersicht, Vokabeln, Grammatik, Statistik
+   PICTURE: die waldgrüne Vorbereitungskarte mit goldenem Ring
+   COLOUR and TYPE: Papier-Beige, Tinte, Waldgrün, Salbei, Gold; Newsreader (Serif, kursiv für Akzente) + Systemschrift
+   LAYOUT: Menü-Leiste oben mittig, große Seitentitel, kleine graue Abschnittsüberschriften, Karten ohne Rahmen */
+:root{color-scheme:light dark;--bg:#f1ede6;--paper:#f8f5ef;--card:#e8e3d9;--card2:#dfd9cc;--line:#d9d2c4;--ink:#1c1b18;--mut:#7a746a;
+ --green:#2c4b3d;--green2:#223c30;--gt:#2c4b3d;--sage:#8dbba2;--gold:#e0c38c;--goldd:#a9823e;--ok:#3d7a57;--bad:#b4533b;
+ --cy:#2c4b3d;--mg:#2c4b3d;--warn:#a9823e;
+ --serif:Newsreader,"Iowan Old Style",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;
+ --sh:0 1px 2px rgba(40,30,10,.05),0 8px 24px rgba(40,30,10,.06)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
+em{font-style:italic}
+button{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 18px;color:var(--ink);transition:transform .08s,background .15s}
+button:active{transform:scale(.985)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--goldd);outline-offset:2px}
+button:disabled{cursor:default}
+/* Menü */
+.bar0{position:sticky;top:0;z-index:5;padding:calc(10px + env(safe-area-inset-top)) max(4vw,16px) 10px;background:rgba(241,237,230,.88);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;font:600 16px var(--serif);color:var(--gt)}.logo img{border-radius:9px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.logo i{color:var(--goldd)}
+.tabs{display:flex;gap:2px;background:var(--card);border-radius:999px;padding:4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.03)}
+.tabs button{background:transparent;font-size:15px;font-weight:600;color:var(--ink);opacity:.72;min-height:38px;padding:6px 16px;border-radius:999px;white-space:nowrap}
+.tabs button.on{opacity:1;background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.cd{justify-self:end;font-size:13px;font-weight:600;color:var(--mut);text-align:right;line-height:1.2}
+.cd b{display:block;font:500 22px/1 var(--serif);color:var(--gt)}
+@media(max-width:640px){.bar0{grid-template-columns:1fr}.logo,.cd{display:none}.tabs{justify-self:center}.tabs button{padding:6px 11px;font-size:14px}}
+.wrap{max-width:860px;margin:0 auto;padding:8px max(4vw,16px) 48px}
+.ptitle{font:700 clamp(32px,6vw,40px)/1.1 var(--sans);letter-spacing:-.02em;margin:14px 0 4px}
+.hello{font:400 clamp(24px,4.6vw,30px)/1.25 var(--serif);margin:4px 0 6px}
+.hello em{color:var(--gt)}
+.lbl{font-size:14px;font-weight:600;color:var(--mut);margin:26px 4px 8px}
+.card{background:var(--card);border-radius:18px;padding:18px 20px;margin-bottom:12px}
+.card h2,.h2{font:500 22px/1.2 var(--serif);margin-bottom:8px}
+.big{width:100%;background:var(--ink);color:var(--paper);font-size:17px;font-weight:600;min-height:56px;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:10px}
+.big.mg{background:var(--green);color:#f3efe6}
+.big small{font-weight:500;opacity:.7}
+.ghost{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.muted{color:var(--mut);font-size:15px}
+/* Vorbereitung (grüne Karte) */
+.ready{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:var(--green);color:#f3efe6;padding:24px;box-shadow:var(--sh)}
+.ring{position:relative;width:clamp(124px,28vw,160px);aspect-ratio:1}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .v b{font:500 clamp(34px,7vw,44px)/1 var(--serif);color:#f3efe6!important}
+.ring .v small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--sage)}
+.ready .eyb{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.ready h3{font:400 clamp(24px,4.6vw,32px)/1.15 var(--serif);margin-bottom:8px}
+.ready h3 em{color:var(--gold)}
+.ready .muted{color:#c9d6cc}
+.fore{font-size:15px;color:var(--sage);margin-top:8px}
+.fore b{color:#f3efe6;font-weight:600}
+.ready .ghost{background:rgba(255,255,255,.1);color:#f3efe6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);min-height:42px;margin-top:12px}
+.ready .rows .row span:first-child{color:#e6e0d3}.ready .row span:last-child{color:var(--sage)}
+.ready .bar{background:rgba(255,255,255,.14)}
+@media(max-width:560px){.ready{grid-template-columns:1fr;justify-items:center;text-align:center}}
+/* Wochenleiste */
+.road{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;margin:0 -2px}
+.ms{flex:none;scroll-snap-align:start;width:88px;background:var(--card);border-radius:16px;padding:12px 6px 10px;text-align:center;display:flex;flex-direction:column;gap:4px;min-height:0}
+.ms small{font-size:12px;color:var(--mut)}.ms strong{font:500 17px var(--serif)}
+.ms.today{box-shadow:inset 0 0 0 2px var(--gold)}
+.ms.sel{background:var(--ink);color:var(--bg)}.ms.sel small{color:#bdb6a8}.ms.sel .bar{background:#3a3833}
+.ms.goal{background:var(--green);color:#f3efe6}.ms.goal small{color:var(--sage)}
+.bar{height:6px;background:var(--card2);overflow:hidden;border-radius:9px}.bar i{display:block;height:100%;background:var(--green);border-radius:9px}
+.ms .bar i{background:var(--sage)}
+.bar.c i{background:var(--gold)}.bar.m i{background:var(--sage)}
+.dots{display:flex;gap:8px;align-items:center;margin-top:12px;color:var(--mut);font-size:15px;flex-wrap:wrap}
+.dot{width:20px;height:20px;border-radius:50%;background:var(--card2)}.dot.on{background:var(--gold);box-shadow:inset 0 0 0 2px var(--goldd)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--paper);font-size:15px;min-height:42px;border-radius:999px;padding:8px 16px;box-shadow:inset 0 0 0 1px var(--line)}
+.chip.on{background:var(--ink);color:var(--paper);box-shadow:none}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:7.4em minmax(0,1fr) 4.4em;gap:12px;align-items:center;font-size:15px}.row span:last-child{text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+/* Zahlen */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--paper);border-radius:14px;padding:14px 16px}
+.kpi small{display:block;font-size:13px;font-weight:600;color:var(--mut)}
+.kpi b{display:block;font:500 clamp(26px,5vw,32px)/1.15 var(--serif);margin:2px 0}
+.kpi span{display:block;font-size:13px;color:var(--mut)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end;height:180px;padding-top:10px}
+.wk{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:12px;color:var(--mut)}
+.wk i{display:block;width:62%;background:var(--green);border-radius:8px 8px 3px 3px;min-height:3px}
+.wk em{font-style:normal;color:var(--goldd);font-weight:600}
+.hard{display:grid}
+.hard div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hard div:last-child{border-bottom:0}
+.hard b{font:500 17px var(--serif)}
+.hard span{color:var(--bad);font-size:14px;font-weight:600}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.bdg{border-radius:14px;padding:12px 14px;background:transparent;box-shadow:inset 0 0 0 1px var(--line);font-size:14px;color:var(--mut)}
+.bdg b{display:block;font:500 16px var(--serif);color:#5d584f;margin-bottom:2px}
+.bdg.on{background:var(--paper);box-shadow:inset 0 0 0 1px var(--gold),var(--sh);color:var(--ink)}.bdg.on b{color:var(--goldd)}
+/* Grammatik-Liste */
+.gl{display:grid;gap:0;background:var(--card);border-radius:18px;overflow:hidden}
+.gtc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 14px;text-align:left;background:transparent;border-radius:0;padding:14px 20px;border-bottom:1px solid var(--line)}
+.gtc:last-child{border-bottom:0}
+.gtc.on{background:#dfe7dd}
+.gtc small{font-size:12px;font-weight:600;color:var(--gt);letter-spacing:.04em}.gtc b{font:500 18px var(--serif)}
+.gtc .n{grid-row:1/3;grid-column:2;align-self:center;font-size:13px;color:var(--mut);text-align:right}
+.gtc .bar{grid-column:1/3;margin-top:6px}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.code{font:15px/1.6 ui-monospace,Menlo,monospace;word-break:break-all;background:var(--paper);border-radius:12px;padding:10px 12px;margin:8px 0}
+input{font:inherit;font-size:17px;width:100%;padding:13px 16px;border-radius:14px;border:0;box-shadow:inset 0 0 0 1px var(--line);background:var(--paper);color:var(--ink)}
+input:focus{box-shadow:inset 0 0 0 2px var(--green);outline:0}
+/* Quiz */
+#quiz,#pause,#done{display:none}
+.qbar{position:sticky;top:0;background:rgba(241,237,230,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:calc(10px + env(safe-area-inset-top)) max(4vw,16px) 10px;z-index:2}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px;color:var(--mut);font-weight:600;max-width:860px;margin:0 auto}
+.qhead button{min-height:38px;padding:6px 14px;font-size:15px;border-radius:999px}
+.tbar{height:4px;background:var(--card2);border-radius:9px;margin:10px auto 0;overflow:hidden;max-width:860px}.tbar i{display:block;height:100%;background:var(--green);transition:width 1s linear}
+.word{font:500 clamp(34px,7.5vw,50px)/1.1 var(--serif);margin:18px 0 6px;overflow-wrap:anywhere}
+.sent{font:500 clamp(23px,5vw,30px)/1.3 var(--serif);margin:10px 0 4px}
+.tag{display:inline-block;background:var(--card);color:var(--gt);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.opts{display:grid;gap:10px;margin-top:20px}
+.opt{background:var(--card);text-align:left;font-size:18px;font-weight:500;min-height:58px;padding:12px 18px}
+.opt.right{background:#d6e6d9;box-shadow:inset 0 0 0 2px var(--ok);color:#1f4a31}
+.opt.wrong{background:#f0dbd2;box-shadow:inset 0 0 0 2px var(--bad);color:#6e2b1b}
+.fb{margin-top:16px;padding:18px 20px;background:var(--paper);border-radius:18px;box-shadow:var(--sh)}
+.fb b.k{font:500 24px/1.2 var(--serif);display:block;margin-bottom:6px}.fb .ok{color:var(--ok)}.fb .no{color:var(--bad)}
+.hint{margin-top:10px;background:#f3ead6;border-radius:12px;padding:10px 14px;font-size:15px}
+.rule{background:var(--paper);border-radius:18px;padding:8px 20px;box-shadow:var(--sh)}.rule p{margin:12px 0}
+.gt{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}.gt th,.gt td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.gt th{color:var(--gt);font-weight:600}
+.scroll{overflow-x:auto}
+.ttl{font:400 clamp(34px,7vw,44px)/1.1 var(--serif);margin-top:20px}
+.ttl em{color:var(--gt)}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center;z-index:9;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.toast.show{opacity:1}
+.clock{font:400 clamp(70px,17vw,120px)/1 var(--serif);color:var(--gt);text-align:center;margin:18px 0;font-variant-numeric:tabular-nums}
+.tab{display:none}.tab.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.big.alt{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.next{display:flex;gap:10px;align-items:center;background:var(--paper);border-radius:14px;padding:10px 14px;margin-top:12px;font-size:15px}
+.next i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(224,195,140,.3)}
+.quote{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--gold);background:var(--paper);border-radius:0 14px 14px 0}
+.quote b{display:block;font:italic 400 21px/1.3 var(--serif);color:var(--gt)}
+.quote span{font-size:14px;color:var(--mut)}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.duo .card{margin:0}
+.box6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:170px}
+.bx{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px;font-size:12px;color:var(--mut);text-align:center}
+.bx i{display:block;width:100%;border-radius:10px 10px 4px 4px;background:var(--card2);min-height:4px}
+.bx b{font:500 18px var(--serif);color:var(--ink)}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}
+.sum div{background:var(--card);border-radius:14px;padding:12px 14px}
+.sum small{display:block;font-size:12px;font-weight:600;color:var(--mut)}
+.sum b{font:500 26px/1.2 var(--serif)}
+.wl{display:grid;max-height:560px;overflow:auto;margin-top:10px;background:var(--paper);border-radius:14px}
+.wr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:15px}
+.wr b{font:500 17px var(--serif)}.wr span{color:var(--mut)}
+.st{align-self:center;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.st0{background:var(--card2);color:var(--mut)}.st1{background:#f3e3d9;color:var(--bad)}.st2{background:#e3ecdf;color:var(--ok)}.st3{background:#f4ead3;color:var(--goldd)}
+.grade{display:flex;gap:20px;align-items:center;background:var(--green);color:#f3efe6;border-radius:18px;padding:22px}
+.grade b{font:400 72px/1 var(--serif);color:var(--gold)}
+.grade small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sage)}
+.wrong{display:grid;gap:8px;margin-top:10px}
+.wrong div{background:var(--card);border-radius:12px;padding:10px 14px;font-size:15px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#151614;--paper:#1f201d;--card:#252722;--card2:#30332c;--line:#363930;--ink:#ece7dc;--mut:#9d978a;--green:#27443a;--gt:#9fcbb2;--ok:#7cc59a;--bad:#e58b72;--goldd:#d9b56e}
+ :root:not([data-theme=light]) .bar0,:root:not([data-theme=light]) .qbar{background:rgba(21,22,20,.88)}
+ :root:not([data-theme=light]) .opt.right{background:#203a2b;color:#bfe6cc}:root:not([data-theme=light]) .opt.wrong{background:#3e2620;color:#f2c3b4}
+ :root:not([data-theme=light]) .gtc.on{background:#26332b}:root:not([data-theme=light]) .hint{background:#33301f}
+ :root:not([data-theme=light]) .st1{background:#3e2620}:root:not([data-theme=light]) .st2{background:#203a2b}:root:not([data-theme=light]) .st3{background:#3a3220}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#151614;--paper:#1f201d;--card:#252722;--card2:#30332c;--line:#363930;--ink:#ece7dc;--mut:#9d978a;--green:#27443a;--gt:#9fcbb2;--ok:#7cc59a;--bad:#e58b72;--goldd:#d9b56e}
+@media(prefers-reduced-motion:reduce){.tbar i,.toast,button{transition:none}}
+</style>
+</head>
+<body>
+<div id="home">
+  <div class="bar0">
+    <div class="logo"><img src="data:image/png;base64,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" alt="" width="34" height="34">Latein-<i>Endspurt</i></div>
+    <nav class="tabs" aria-label="Menü"><button data-tab="home" class="on">Übersicht</button><button data-tab="vok">Vokabeln</button><button data-tab="gram">Grammatik</button><button data-tab="stats">Statistik</button></nav>
+    <div class="cd"><b id="days">–</b><span id="dayslbl"></span></div>
+  </div>
+
+  <section class="tab on" id="t-home"><div class="wrap">
+    <h1 class="ptitle">Übersicht</h1>
+    <p class="hello" id="hello">Hallo!</p>
+    <div class="quote" id="quote"></div>
+    <div class="lbl">Deine Vorbereitung</div>
+    <div class="card ready" id="readyMini"></div>
+    <div class="lbl" id="todayLbl">Heute</div>
+    <div class="card">
+      <h2 id="todayTitle">Heute</h2>
+      <div id="todayText"></div>
+      <div class="dots" id="dots"></div>
+      <div class="next" id="nextStep"></div>
+      <button class="big" id="start">Vokabeln üben <small>15 Min</small></button>
+      <button class="big mg" id="gstart2">Grammatik üben <small>15 Min</small></button>
+    </div>
+    <div class="lbl">Generalprobe</div>
+    <div class="card">
+      <h2>Teste dich wie in der <em>Schulaufgabe</em></h2>
+      <p class="muted" style="margin:0">28 gemischte Aufgaben aus Vokabeln und Grammatik. Du siehst erst am Ende, was richtig war – mit Notenprognose.</p>
+      <p class="muted" id="lastTest" style="margin:8px 0 0"></p>
+      <button class="big alt" id="testBtn">Generalprobe starten <small>ca. 12 Min</small></button>
+    </div>
+    <div class="lbl">Deine Woche bis zur Schulaufgabe</div>
+    <nav class="road" id="road" aria-label="Tagesplan"></nav>
+    <p class="muted" style="margin:4px">So geht’s: Pro Tag 3 Blöcke à 15 Minuten – 2× Vokabeln, 1× Grammatik, dazwischen 5 Minuten Pause. Neue Wörter kommen erst als Auswahl, später tippst du die Bedeutung selbst ein.</p>
+  </div></section>
+
+  <section class="tab" id="t-vok"><div class="wrap">
+    <h1 class="ptitle">Vokabeln</h1>
+    <p class="hello">Was möchtest du <em>üben</em>?</p>
+    <div class="lbl">Auswahl</div>
+    <div class="card">
+      <div class="chips" id="modes"></div>
+      <p class="muted" id="modeInfo" style="margin-bottom:0"></p>
+      <button class="big" id="start2">Vokabeln üben <small>15 Min</small></button>
+    </div>
+    <div class="lbl">Dein Wortschatz</div>
+    <div class="card"><p class="muted" style="margin-top:0">Grün = sitzt (mindestens zweimal richtig gewusst)</p><div class="rows" id="prog"></div></div>
+    <div class="lbl">Alle Wörter nachschlagen</div>
+    <div class="card">
+      <input id="wsearch" placeholder="Suchen – Latein oder Deutsch" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="chips" id="wfilter" style="margin-top:10px"></div>
+      <div class="wl" id="wlist"></div>
+    </div>
+    <div class="lbl">Am schwierigsten für dich</div>
+    <div class="card"><div class="hard" id="hard"></div></div>
+    <div class="lbl">Sicherung</div>
+    <div class="card">
+      <details>
+        <summary>Speichercode (für anderes Gerät oder zur Sicherheit)</summary>
+        <p class="muted">Der Fortschritt wird automatisch auf diesem Gerät gespeichert. Den Code kannst du aufschreiben oder fotografieren und auf einem anderen Gerät eingeben.</p>
+        <div class="code" id="code"></div>
+        <button class="ghost" id="copy">Code kopieren</button>
+        <p style="margin:16px 0 6px"><label for="codeIn">Code eingeben</label></p>
+        <input id="codeIn" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <button class="ghost" id="load" style="margin-top:8px">Fortschritt laden</button>
+        <p class="muted" id="loadMsg"></p>
+      </details>
+      <details style="margin-top:6px">
+        <summary>Komplett-Sicherung (alles inkl. Grammatik & Statistik)</summary>
+        <p class="muted">Für den Umzug auf eine neue Adresse auf demselben iPad: hier „Kopieren“, in der neuen Version „Einfügen &amp; laden“.</p>
+        <button class="ghost" id="fullCopy">Komplett-Sicherung kopieren</button>
+        <textarea id="fullIn" rows="3" placeholder="Komplett-Sicherung hier einfügen" style="width:100%;margin-top:12px;font:14px/1.4 ui-monospace,Menlo,monospace;padding:12px;border-radius:14px;border:0;box-shadow:inset 0 0 0 1px var(--line);background:var(--paper);color:var(--ink)"></textarea>
+        <button class="ghost" id="fullLoad" style="margin-top:8px">Einfügen &amp; laden</button>
+        <p class="muted" id="fullMsg"></p>
+      </details>
+    </div>
+  </div></section>
+
+  <section class="tab" id="t-gram"><div class="wrap">
+    <h1 class="ptitle">Grammatik</h1>
+    <p class="hello">Alles aus deinem Buch, <em>WS 95–101</em>.</p>
+    <div class="lbl">Heute</div>
+    <div class="card">
+      <p id="gToday" style="margin:0"></p>
+      <button class="big mg" id="gstart">Grammatik üben <small>15 Min</small></button>
+    </div>
+    <div class="lbl">Themen – zum Auswählen antippen</div>
+    <div class="gl" id="gtopics"></div>
+  </div></section>
+
+  <section class="tab" id="t-stats"><div class="wrap">
+    <h1 class="ptitle">Statistik</h1>
+    <p class="hello">So gut bist du <em>vorbereitet</em>.</p>
+    <div class="lbl">Prüfungsbereitschaft</div>
+    <div class="card ready" id="readyBig"></div>
+    <div class="lbl">Deine Zahlen</div>
+    <div class="card"><div class="kpis" id="kpis"></div></div>
+    <div class="lbl">Deine Lernkartei</div>
+    <div class="card"><div class="box6" id="box6"></div><p class="muted" style="margin:10px 0 0">Jedes richtige Wort rückt ein Fach weiter. Ein Fehler schickt es zurück an den Anfang.</p></div>
+    <div class="lbl">Generalproben</div>
+    <div class="card"><div id="tests"></div></div>
+    <div class="lbl">Letzte 7 Tage · Antworten pro Tag und Trefferquote</div>
+    <div class="card"><div class="week" id="week"></div></div>
+    <div class="lbl">Grammatik</div>
+    <div class="card"><div class="rows" id="gprog"></div></div>
+    <div class="lbl">Abzeichen</div>
+    <div class="card"><p class="muted" id="bdgCount" style="margin-top:0"></p><div class="badges" id="badges"></div></div>
+  </div></section>
+</div>
+
+<div id="quiz">
+  <div class="qbar">
+    <div class="qhead"><button class="ghost" id="quit">Beenden</button><span id="tleft"></span><span id="pts"></span></div>
+    <div class="tbar"><i id="tfill"></i></div>
+  </div>
+  <div class="wrap" id="qbody"></div>
+</div>
+
+<div id="pause"><div class="wrap" style="padding-top:calc(18px + env(safe-area-inset-top))">
+  <h1 class="ttl">Kurze <em>Pause</em>.</h1>
+  <p>Block geschafft! Jetzt 5 Minuten weg vom Bildschirm.</p>
+  <div id="sum"></div>
+  <div class="clock" id="pclock">5:00</div>
+  <div class="card"><b>Bewegung:</b> <span id="move"></span></div>
+  <div class="card"><b>Wusstest du?</b> <span id="fact"></span></div>
+  <button class="big" id="resume">Nächster Block</button>
+  <button class="ghost" id="phome" style="width:100%;margin-top:10px">Für jetzt Schluss</button>
+</div></div>
+
+<div id="done"><div class="wrap" style="padding-top:calc(18px + env(safe-area-inset-top))">
+  <h1 class="ttl">Alles <em>erledigt</em>.</h1>
+  <p id="doneText"></p>
+  <div id="sum2"></div>
+  <button class="big" id="more">Schwache Wörter üben</button>
+  <button class="ghost" id="dhome" style="width:100%;margin-top:10px">Zur Übersicht</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const NEW=[
+[95,"aequus, a, um","eben, gleich, gerecht","Äquator: teilt die Erde in zwei gleiche Hälften"],
+[95,"animus aequus","die Ausgeglichenheit, die Gelassenheit","ein „ebener“ Geist, der nicht aufbraust"],
+[95,"iūdex aequus","ein gerechter Richter",""],
+[95,"avunculus","der Onkel","engl. uncle steckt drin. Vorsicht: avus ist der Opa!"],
+[95,"discēdere, discēdō, discessī, discessum","auseinandergehen, weggehen","dis- = auseinander + cēdere = gehen"],
+[95,"fūrtum","der Diebstahl, die Hinterlist","fūr = der Dieb"],
+[95,"fūrtum committere","einen Diebstahl begehen","wie scelus committere"],
+[95,"incolumis, e","unverletzt, wohlbehalten","steht da wie eine heile Säule (columna)"],
+[95,"inopia","der Mangel, die Not","in- (ohne) + opēs (Mittel) = ohne Mittel"],
+[95,"malum","das Übel","malus = schlecht, wie Malheur"],
+[95,"optimus quisque","gerade die Besten","wörtlich „jeder Beste“"],
+[95,"permovēre, permoveō, permōvī, permōtum","beunruhigen; veranlassen","per- = durch und durch bewegen"],
+[95,"praeter m. Akk.","außer","Präteritum = die Zeit, an der man vorbei ist"],
+[95,"proximus, a, um","der nächste, der letzte","engl. approximately = ganz nah dran"],
+[95,"pudor, pudōris m","die Scham, der Anstand","pudet mē = ich schäme mich"],
+[95,"quisque, quaeque, quodque (adj.)","jeder (adjektivisch)",""],
+[95,"quisque, quidque (subst.)","jeder (substantivisch)",""],
+[95,"quōquō modō","auf jede erdenkliche Weise","modus = Weise"],
+[95,"ultimus, a, um","der äußerste, der entfernteste, der letzte","Ultimatum = die letzte Forderung"],
+[96,"causās fingere","sich Gründe ausdenken","fingieren = vortäuschen"],
+[96,"crās Adv.","morgen","Prokrastination = alles auf morgen (crās) schieben"],
+[96,"eādem ratiōne","auf dieselbe Weise","īdem + ratiō"],
+[96,"fingere, fingō, fīnxī, fictum","gestalten, sich (etw.) ausdenken","Fiktion = etwas Ausgedachtes"],
+[96,"Herc(u)le!","Beim Hercules!","wie „Beim Zeus!“"],
+[96,"īgnōrāre, īgnōrō","nicht kennen, nicht wissen","ignorieren"],
+[96,"imāgō, imāginis f","das Bild, das Abbild","engl. image"],
+[96,"incēdere, incēdō, incessī, incessum","heranrücken, eintreten; (jdn.) befallen","in + cēdere = hineingehen"],
+[96,"namque","denn, nämlich","verstärktes nam"],
+[96,"nōn īgnōrāre","gut kennen, genau wissen","„nicht nicht wissen“ = gut wissen"],
+[96,"nūllā ratiōne","ohne jeden Grund",""],
+[96,"oppūgnāre, oppūgnō","angreifen","pūgna = der Kampf"],
+[96,"pingere, pingō, pīnxī, pictum","zeichnen, malen","Pinsel, engl. picture"],
+[96,"plācāre, plācō","beruhigen, versöhnen","Placebo – beruhigt, obwohl nichts drin ist"],
+[96,"ratiō, ratiōnis f","der Grund, die Vernunft, die Überlegung; die Art und Weise; die Berechnung","rational = vernünftig"],
+[96,"ratiōne agere","mit Vernunft (vernünftig) handeln",""],
+[96,"similis, e (m. Gen. / Dat.)","ähnlich","engl. similar"],
+[96,"statuam fingere","eine Statue gestalten (erschaffen)",""],
+[96,"ubīque Adv.","überall","ubi = wo + -que"],
+[96,"velut","wie, wie zum Beispiel",""],
+[96,"vērī similis","wahrscheinlich","„dem Wahren ähnlich“"],
+[97,"aggredī, aggredior, aggressus sum","angreifen, herangehen","aggressiv"],
+[97,"amīcum sequī","dem Freund folgen",""],
+[97,"causam agere","einen Prozess führen","causa = auch der Prozess"],
+[97,"coniungere, coniungō, coniūnxī, coniūnctum","verbinden, vereinigen","Konjunktion = verbindet Sätze"],
+[97,"cōnsequī, cōnsequor, cōnsecūtus sum m. Akk.","erreichen, nachfolgen","Konsequenz = Folge"],
+[97,"experīrī, experior, expertus sum","erfahren, versuchen","Experte, Experiment"],
+[97,"ferē Adv.","fast, beinahe; ungefähr",""],
+[97,"iūstitia","die Gerechtigkeit","Justiz"],
+[97,"loquī, loquor, locūtus sum","reden, sprechen","eloquent = redegewandt"],
+[97,"mōlīrī, mōlior, mōlītus sum","(an)treiben; planen, unternehmen",""],
+[97,"patī, patior, passus sum","(er)leiden, ertragen, zulassen","Patient = der Leidende"],
+[97,"propinquus, a, um","nahe; Subst. der Verwandte","prope = nahe"],
+[97,"querī, queror, questus sum (m. Akk.)","klagen, sich beklagen (über)","Querulant = Dauernörgler"],
+[97,"sē dare","sich widmen, sich hingeben","„sich hergeben“"],
+[97,"sēnsus, sēnsūs m","das Gefühl, der Sinn, der Verstand","sensibel, Sensor"],
+[97,"sequī, sequor, secūtus sum m. Akk.","folgen","Sequenz = Abfolge"],
+[97,"Sōcratēs, Sōcratis m","Sokrates (griech. Philosoph)",""],
+[97,"sūmere, sūmō, sūmpsī, sūmptum","nehmen","kon-sumieren = verbrauchen"],
+[98,"adicere, adiciō, adiēcī, adiectum","hinzufügen","ad + iacere = hinzuwerfen"],
+[98,"anima","der Atem, das Leben, die Seele","animieren = beleben"],
+[98,"atomus f","das Atom",""],
+[98,"colloquī, colloquor, collocūtus sum","sich unterhalten; verhandeln, besprechen","Kolloquium = Gespräch"],
+[98,"cōnārī, cōnor, cōnātus sum","versuchen",""],
+[98,"dēmittere, dēmittō, dēmīsī, dēmissum","hinabschicken, sinken lassen","dē = herab"],
+[98,"flūmen, flūminis n","der Fluss","fluere = fließen"],
+[98,"hortārī, hortor, hortātus sum","auffordern, ermahnen",""],
+[98,"in rē pūblicā versārī","politisch tätig sein","„sich im Staat aufhalten“"],
+[98,"intuērī, intueor","anschauen","Intuition = inneres Schauen"],
+[98,"iūdicāre, iūdicō","urteilen, beurteilen","iūdex = Richter"],
+[98,"mīrārī, mīror, mīrātus sum","bewundern, sich wundern","Mirakel = Wunder"],
+[98,"morī, morior, mortuus sum","sterben","mors = Tod"],
+[98,"opīnārī, opīnor, opīnātus sum","glauben, meinen","engl. opinion"],
+[98,"orīrī, orior, ortus sum","entstehen, sich erheben","Orient = wo die Sonne aufgeht"],
+[98,"paulum Adv.","ein wenig","wie paulō"],
+[98,"proficīscī, proficīscor, profectus sum","(ab)reisen, aufbrechen",""],
+[98,"spīritus, spīritūs m","der Atem, die Seele","engl. spirit"],
+[98,"verērī, nē m. Konj.","fürchten, dass","nach Fürchten heißt nē = dass!"],
+[98,"versārī, versor, versātus sum","sich aufhalten, sich befinden, sich beschäftigen",""],
+[99,"antīquitās, antīquitātis f","die alte Zeit, die Menschen der alten Zeit, die alten Sagen","Antike"],
+[99,"bonum","das Gute","bonus = gut"],
+[99,"crīmen horrēre","vor dem Verbrechen zurückschaudern",""],
+[99,"dūrāre, dūrō","(ab)härten, stählen","dūrus = hart"],
+[99,"expōnere, expōnō, exposuī","darlegen, schildern","Exposé = Darlegung"],
+[99,"firmus, a, um","stark, kräftig","firm, Firma"],
+[99,"fulmen, fulminis n","der Blitz","fulminant = blitzartig, großartig"],
+[99,"horrēre, horreō (m. Akk.)","zurückschaudern (vor)","Horror"],
+[99,"in perpetuum","für immer",""],
+[99,"īnfāns, īnfantis m/f","das Baby","Infant, infantil"],
+[99,"integer, integra, integrum","unversehrt, unverletzt","intakt, „integer“ = ganz"],
+[99,"intendere, intendō, intendī","streben (nach), beabsichtigen","Intention = Absicht"],
+[99,"nātūrālis, e","natürlich, angeboren, naturgemäß",""],
+[99,"nūbēs, nūbis f","die Wolke","klingt wie Nebel"],
+[99,"os, ossis n","der Knochen","Osteoporose = Knochenschwund"],
+[99,"perpetuō Adv.","ununterbrochen",""],
+[99,"perpetuus, a, um","dauerhaft, ewig","Perpetuum mobile"],
+[99,"rēctus, a, um","gerade, recht, richtig","Rechteck"],
+[99,"suprā m. Akk.","oberhalb, oben über","super"],
+[99,"timōre horrēre","vor Furcht schaudern (zittern)",""],
+[99,"vānus, a, um","grundlos, unbegründet","engl. in vain = vergeblich"],
+[100,"contentus, a, um","zufrieden","engl. content"],
+[100,"exemplum","das Beispiel, das Vorbild","ein Exempel statuieren"],
+[100,"imitārī, imitor, imitātus sum","nachahmen","imitieren"],
+[100,"intervallum","der Zwischenraum, die Entfernung","Intervall"],
+[100,"nāscī, nāscor, nātus sum","entstehen, geboren werden","Natur, nātus"],
+[100,"opera","die Arbeit, die Mühe","Oper = Werk"],
+[100,"pār, paris","gleich, ebenbürtig","Paar, Parität"],
+[100,"persequī, persequor, persecūtus sum","verfolgen; erstreben","per + sequī"],
+[100,"plērīque, plēraeque, plēraque","die meisten, sehr viele",""],
+[100,"praecipere, praecipiō, praecēpī, praeceptum","(be)lehren, vorschreiben",""],
+[100,"prīvātus, a, um","persönlich, privat; Subst. die Privatperson",""],
+[100,"prōgredī, prōgredior, prōgressus sum","vorrücken, weitergehen","Progress = Fortschritt"],
+[100,"pūblicus, a, um","öffentlich, staatlich",""],
+[100,"ūllus, a, um (Gen. ūllīus, Dat. ūllī)","irgendeiner","n-ūllus = keiner"],
+[100,"ultrō Adv.","freiwillig, noch dazu","ultra = darüber hinaus"],
+[100,"ūtī, ūtor, ūsus sum m. Abl.","benutzen, gebrauchen","Utensil, ūsus"],
+[100,"voluptātem capere ē / ex m. Abl.","Freude haben an","voluptās = Vergnügen"],
+[101,"āctiō, āctiōnis f","die Tätigkeit; die Gerichtsverhandlung; die Rede","Aktion"],
+[101,"adoptāre, adoptō","adoptieren",""],
+[101,"agitāre, agitō","betreiben; überlegen","agieren"],
+[101,"ambitiō, ambitiōnis f","der Ehrgeiz","Ambition"],
+[101,"cōnfitērī, cōnfiteor, cōnfessus sum","(ein)gestehen","fatērī = gestehen"],
+[101,"cōnsuēscere, cōnsuēscō, cōnsuēvī, cōnsuētum m. Inf.","sich daran gewöhnen",""],
+[101,"cor, cordis n","das Herz","Courage = Mut aus dem Herzen"],
+[101,"cordī esse","am Herzen liegen",""],
+[101,"īdem ac / atque","derselbe wie",""],
+[101,"ingredī, ingredior, ingressus sum","betreten; beginnen","in + gradī = hineinschreiten"],
+[101,"īnstruere, īnstruō, īnstrūxī, īnstrūctum","aufstellen, ausrüsten; unterrichten","Instruktion, Instrument"],
+[101,"manifestus, a, um","offenkundig; überführt","Manifest"],
+[101,"onus, oneris n","die Last",""],
+[101,"quantus, a, um","wie groß, wie viel","Quantität"],
+[101,"remittere, remittō, remīsī, remissum","zurückschicken; nachlassen, vermindern","re = zurück"],
+[101,"scīlicet Adv.","freilich, natürlich","scīre licet = man darf wissen"],
+[101,"status, statūs m","der Stand, die Lage; Pl. die Umstände","Status"],
+[101,"suscipere, suscipiō, suscēpī, susceptum","auf sich nehmen, sich (einer Sache) annehmen, unternehmen",""],
+[101,"vidērī, videor, vīsus sum","scheinen, gelten (als)","„gesehen werden als“"],
+[102,"aetās, aetātis f","das Lebensalter, die Zeit, das Zeitalter",""],
+[102,"ēicere, ēiciō, ēiēcī, ēiectum","hinauswerfen, vertreiben","engl. eject"],
+[102,"eiusdem ōrdinis","von gleichem Rang (Stand)",""],
+[102,"ēripere, ēripiō, ēripuī, ēreptum","entreißen","ē + rapere"],
+[102,"iniūstus, a, um","ungerecht",""],
+[102,"īnstituere, īnstituō, īnstituī, īnstitūtum","beginnen, einrichten, unterrichten","Institut"],
+[102,"mortem prōspicere","den Tod vorhersehen",""],
+[102,"neque vērō","aber nicht",""],
+[102,"nōbilitās, nōbilitātis f","der Adel, die vornehme Abstammung","nōbilis = adelig"],
+[102,"ōrdō senātōrum","der Senatorenstand",""],
+[102,"ōrdō, ōrdinis m","die Ordnung, die Reihe, der Stand","Ordnung"],
+[102,"parcere hostibus subiectīs","die unterworfenen Feinde schonen",""],
+[102,"pater familiās","der Hausherr, das Familienoberhaupt",""],
+[102,"plūris esse","teurer sein","plūs = mehr (wert)"],
+[102,"potentia","die Macht","potent"],
+[102,"prōspicere, prōspiciō, prōspexī, prōspectum","achtgeben, dafür sorgen, (vorher)sehen","Prospekt = Vorausschau"],
+[102,"prūdentia","die Klugheit, die Kenntnis, die Vorsicht","engl. prudence"],
+[102,"reliquus, a, um","übrig, künftig","Reliquie = Überrest"],
+[102,"rēs familiāris f","das (Privat-)Vermögen, der Besitz",""],
+[102,"salūtī patris prōspicere","für das Wohl des Vaters sorgen",""],
+[102,"subicere, subiciō, subiēcī, subiectum","darunterlegen; unterwerfen","Subjekt = das Unterworfene"],
+[102,"-ve","oder","angehängt wie -que"]
+];
+// [Lektion, Latein, Deutsch, Kategorie] K = kleine Wörter, V = Verben, N = Nomen, A = Adjektive
+const REV=[
+[26,"cum m. Ind.","als (plötzlich), (immer) wenn","K"],[69,"cum m. Konj.","als, nachdem; weil; obwohl; während","K"],
+[65,"ut m. Konj.","dass, sodass; damit, um zu","K"],[65,"nē m. Konj.","dass nicht, damit nicht; (nach Fürchten) dass","K"],
+[35,"postquam m. Perf.","nachdem, als","K"],[69,"ubi m. Ind. Perf.","sobald","K"],[92,"quamvīs m. Konj.","wenn auch, obwohl","K"],
+[28,"etsī","auch wenn, obwohl","K"],[94,"quoniam","da ja, da nun","K"],[55,"priusquam","bevor","K"],
+[93,"quīn m. Konj.","dass (nach nōn dubitō)","K"],[94,"num (im Gliedsatz)","ob","K"],[94,"utrum ... an (im Gliedsatz)","ob ... oder","K"],
+[85,"quotiēns","wie oft; sooft","K"],[34,"tamquam","wie; wie wenn, als ob","K"],[30,"tamen","dennoch, jedoch","K"],
+[28,"enim (nachgestellt)","nämlich","K"],[39,"ergō","also, deshalb","K"],[40,"igitur","also, folglich","K"],
+[45,"deinde","dann, darauf","K"],[42,"dēnique","schließlich, zuletzt","K"],[33,"quidem","freilich, gewiss, zwar","K"],
+[43,"nē ... quidem","nicht ... einmal","K"],[45,"quoque","auch","K"],[45,"atque / ac","und, und auch","K"],
+[53,"at","aber, dagegen, jedoch","K"],[89,"vērō","aber; in der Tat, wirklich","K"],[59,"immō","im Gegenteil, ja sogar","K"],
+[29,"ita","so","K"],[29,"vix","kaum, (nur) mit Mühe","K"],[51,"paene","fast","K"],[31,"paulātim","allmählich","K"],
+[25,"anteā","vorher, früher","K"],[26,"posteā","nachher, später","K"],[25,"nōndum","noch nicht","K"],
+[43,"umquam","jemals","K"],[73,"quondam","einmal, einst; manchmal","K"],[72,"nūper","neulich, vor kurzem","K"],
+[85,"tunc","damals, dann","K"],[69,"prōtinus","sofort","K"],[81,"ideō","deshalb","K"],
+[94,"inde","von dort; darauf; deshalb","K"],[52,"undique","von allen Seiten","K"],[85,"satis","genug","K"],
+[83,"potius","eher, lieber","K"],[87,"praetereā","außerdem","K"],[92,"item","ebenso, gleichfalls","K"],
+[93,"quasi","gleichsam","K"],[58,"simul","gleichzeitig, zugleich","K"],[74,"imprīmīs","besonders, vor allem","K"],
+[70,"omnīnō","insgesamt, überhaupt, völlig","K"],[74,"nec","und nicht, auch nicht","K"],[73,"aut ... aut","entweder ... oder","K"],
+[37,"et ... et","sowohl ... als auch","K"],[83,"modo ... modo","bald ... bald, manchmal ... manchmal","K"],[76,"dēmum","endlich, erst","K"],
+[86,"identidem","immer wieder","K"],[27,"is, ea, id","dieser, diese, dieses; er, sie, es","K"],
+[43,"hic, haec, hoc","dieser, diese, dieses (hier)","K"],[43,"ille, illa, illud","jener, jene, jenes; berühmt","K"],
+[57,"ipse, ipsa, ipsum","selbst; persönlich; gerade","K"],[62,"īdem, eadem, idem","derselbe, dieselbe, dasselbe","K"],
+[68,"iste, ista, istud","dieser, diese, dieses (da)","K"],[36,"quī, quae, quod","der, die, das; welcher, welche, welches","K"],
+[74,"aliquis, aliquid","(irgend)jemand, (irgend)etwas","K"],[55,"nēmō","niemand","K"],[42,"nūllus, a, um","kein","K"],
+[50,"tōtus, a, um","ganz, gesamt","K"],[31,"alius, alia, aliud","ein anderer","K"],[22,"cēterī, ae, a","die übrigen","K"],
+[28,"suus, sua, suum","sein, ihr","K"],[40,"tālis, e","derartig, ein solcher","K"],[62,"tot","so viele","K"],
+[71,"inter m. Akk.","unter, während, zwischen","K"],[23,"propter m. Akk.","wegen","K"],[43,"contrā m. Akk.","gegen","K"],
+[63,"trāns m. Akk.","über (... hinaus), jenseits","K"],[60,"prō m. Abl.","vor; anstelle von, für","K"],
+[67,"adversus m. Akk.","gegen (Präposition)","K"],[79,"causā m. Gen. (nachgestellt)","wegen (nachgestellt)","K"],[93,"prope m. Akk.","nahe bei","K"],
+[78,"afferre, afferō, attulī, allātum","(herbei)bringen; melden","V"],[78,"referre, referō, rettulī, relātum","(zurück)bringen, berichten","V"],
+[78,"offerre, offerō, obtulī, oblātum","anbieten, entgegenbringen","V"],[78,"cōnferre, cōnferō, contulī, collātum","vergleichen, zusammentragen","V"],
+[78,"auferre, auferō, abstulī, ablātum","wegbringen, rauben","V"],[42,"īre, eō, iī, itum","gehen","V"],
+[48,"redīre, redeō, rediī, reditum","zurückgehen, zurückkehren","V"],[48,"perīre, pereō, periī","umkommen, zugrunde gehen","V"],
+[36,"accipere, accipiō, accēpī, acceptum","annehmen, erhalten, erfahren","V"],[61,"efficere, efficiō, effēcī, effectum","bewirken, herstellen","V"],
+[23,"interficere, interficiō, interfēcī, interfectum","töten, vernichten","V"],[39,"gerere, gerō, gessī, gestum","ausführen, führen, tragen","V"],
+[32,"quaerere, quaerō, quaesīvī, quaesītum","suchen; fragen","V"],[61,"pōnere, pōnō, posuī, positum","(auf)stellen, (hin)legen, setzen","V"],
+[67,"trādere, trādō, trādidī, trāditum","übergeben, überliefern","V"],[37,"crēdere, crēdō, crēdidī, crēditum","glauben, anvertrauen","V"],
+[35,"dēfendere, dēfendō, dēfendī","verteidigen, abwehren","V"],[29,"vincere, vincō, vīcī, victum","(be)siegen, übertreffen","V"],
+[71,"cognōscere, cognōscō, cognōvī, cognitum","erkennen, kennenlernen","V"],[71,"cōgere, cōgō, coēgī, coāctum","(ver)sammeln, zwingen","V"],
+[54,"cōnstituere, cōnstituō, cōnstituī, cōnstitūtum","festsetzen, beschließen","V"],[58,"iubēre, iubeō, iussī, iussum","befehlen, anordnen","V"],
+[58,"vetāre, vetō, vetuī","verbieten","V"],[60,"persuādēre, persuādeō, persuāsī","überreden, überzeugen","V"],
+[60,"cōnsulere, cōnsulō, cōnsuluī, cōnsultum","um Rat fragen; sorgen für","V"],[60,"parcere, parcō, pepercī m. Dat.","schonen, sparen","V"],
+[71,"dēcernere, dēcernō, dēcrēvī, dēcrētum","beschließen, entscheiden","V"],[91,"intellegere, intellegō, intellēxī, intellēctum","verstehen, bemerken","V"],
+[69,"metuere, metuō, metuī","(sich) fürchten","V"],[63,"cupere, cupiō, cupīvī","verlangen, wünschen, wollen","V"],
+[61,"discere, discō, didicī","lernen, erfahren","V"],[26,"cadere, cadō, cecidī","fallen","V"],
+[36,"condere, condō, condidī, conditum","gründen, erbauen; verbergen","V"],[59,"regere, regō, rēxī, rēctum","beherrschen, leiten, lenken","V"],
+[59,"premere, premō, pressī, pressum","(unter)drücken, bedrängen","V"],[57,"colere, colō, coluī, cultum","pflegen, bewirtschaften; verehren","V"],
+[28,"sentīre, sentiō, sēnsī","fühlen, meinen, wahrnehmen","V"],[68,"pervenīre, perveniō, pervēnī, perventum","kommen (zu / nach), gelangen","V"],
+[38,"aperīre, aperiō, aperuī, apertum","öffnen, aufdecken","V"],[55,"solvere, solvō, solvī, solūtum","(auf)lösen; bezahlen","V"],
+[45,"incipere, incipiō, coepī, inceptum","anfangen, beginnen","V"],[31,"cēdere, cēdō, cessī, cessum","gehen, weichen, nachgeben","V"],
+[36,"contendere, contendō, contendī","sich anstrengen; eilen; kämpfen; behaupten","V"],[43,"fugere, fugiō, fūgī","fliehen (vor), meiden","V"],
+[47,"rapere, rapiō, rapuī, raptum","rauben, wegreißen","V"],[24,"āmittere, āmittō, āmīsī, āmissum","aufgeben, verlieren","V"],
+[80,"committere, committō, commīsī, commissum","anvertrauen; veranstalten; (Verbrechen) begehen","V"],[84,"permittere, permittō, permīsī, permissum","erlauben, überlassen","V"],
+[59,"prōmittere, prōmittō, prōmīsī, prōmissum","versprechen","V"],[89,"arbitrārī, arbitror, arbitrātus sum","glauben, meinen","V"],
+[89,"verērī, vereor, veritus sum","fürchten, sich scheuen; verehren","V"],[89,"fatērī, fateor, fassus sum","bekennen, gestehen","V"],
+[89,"pollicērī, polliceor, pollicitus sum","versprechen","V"],[89,"precārī, precor, precātus sum","bitten","V"],
+[89,"morārī, moror, morātus sum","(sich) aufhalten","V"],[89,"suspicārī, suspicor, suspicātus sum","vermuten","V"],
+[89,"rērī, reor, ratus sum","meinen","V"],[89,"tuērī, tueor","betrachten, schützen","V"],
+[23,"oportet","es gehört sich, es ist nötig","V"],[31,"cōnstat","es ist bekannt, es steht fest","V"],[69,"necesse est","es ist notwendig","V"],
+[93,"abesse, absum","entfernt sein, abwesend sein, fehlen","V"],[90,"prōdesse, prōsum, prōfuī","nützen, nützlich sein","V"],
+[60,"praeesse, praesum, praefuī m. Dat.","leiten, an der Spitze stehen","V"],[64,"superesse, supersum, superfuī","überleben, übrig sein","V"],
+[94,"pōscere, pōscō, popōscī","fordern, verlangen","V"],[94,"emere, emō, ēmī, ēmptum","kaufen","V"],
+[41,"rēs, reī f","die Sache, das Ding, die Angelegenheit","N"],[41,"rēs pūblica","der Staat","N"],[41,"diēs, diēī m","der Tag","N"],
+[41,"spēs, speī f","die Hoffnung","N"],[59,"fidēs, fideī f","der Glaube, die Treue, das Vertrauen","N"],
+[40,"manus, manūs f","die Hand; die Schar","N"],[47,"domus, domūs f","das Haus","N"],[62,"exercitus, exercitūs m","das Heer","N"],
+[48,"senātus, senātūs m","der Senat","N"],[40,"metus, metūs m","die Angst","N"],[45,"impetus, impetūs m","der Angriff, der Schwung","N"],
+[38,"mōs, mōris m","die Sitte, der Brauch; Pl. der Charakter","N"],[52,"vīs, Akk. vim, Abl. vī f","die Gewalt, die Kraft","N"],
+[92,"vīrēs, vīrium f Pl.","die Kräfte, die Streitkräfte","N"],[64,"iter, itineris n","die Reise, der Marsch, der Weg","N"],
+[47,"corpus, corporis n","der Körper, der Leichnam","N"],[47,"tempus, temporis n","die Zeit; die Umstände","N"],
+[48,"genus, generis n","die Abstammung, die Art, das Geschlecht","N"],[47,"nōmen, nōminis n","der Name","N"],
+[47,"scelus, sceleris n","das Verbrechen","N"],[92,"mēns, mentis f","der Geist, der Verstand; die Meinung","N"],
+[23,"urbs, urbis f","die Stadt","N"],[32,"cīvis, cīvis m/f","der Bürger, die Bürgerin","N"],[37,"hostis, hostis m","der Feind","N"],
+[34,"mīles, mīlitis m","der Soldat","N"],[23,"pars, partis f","der Teil, die Seite","N"],[51,"pāx, pācis f","der Frieden","N"],
+[50,"lēx, lēgis f","das Gesetz, die Bedingung","N"],[51,"dux, ducis m/f","der Anführer, die Anführerin","N"],
+[23,"virtūs, virtūtis f","die Tapferkeit, die Tüchtigkeit; die Tugend","N"],[21,"cīvitās, cīvitātis f","die Gemeinde, der Staat, das Bürgerrecht","N"],
+[21,"potestās, potestātis f","die (Amts-)Gewalt, die Macht","N"],[41,"causa","die Sache, der Grund; der Prozess","N"],
+[54,"modus","die Art, die Weise; das Maß","N"],[35,"locus","der Ort, der Platz, die Stelle","N"],[30,"officium","der Dienst, die Pflicht","N"],
+[64,"ōrātiō, ōrātiōnis f","die Rede","N"],[79,"sententia","die Meinung, der Satz, der Antrag","N"],[77,"opus, operis n","die Arbeit, das Werk","N"],
+[75,"ops, opis f","die Hilfe, die Kraft; Pl. die Macht, die Mittel","N"],[52,"auctōritās, auctōritātis f","das Ansehen, der Einfluss","N"],
+[26,"salūs, salūtis f","die Rettung, die Gesundheit, der Gruß","N"],[47,"gēns, gentis f","der Stamm, das Volk","N"],
+[68,"fāma","der Ruf, das Gerücht","N"],[64,"īnsidiae, īnsidiārum f Pl.","die Falle, der Hinterhalt, das Attentat","N"],
+[62,"proelium","der Kampf, die Schlacht","N"],[27,"castra, castrōrum n Pl.","das Lager","N"],[80,"sermō, sermōnis m","das Gespräch, die Sprache","N"],
+[32,"fīnis, fīnis m","das Ende, die Grenze; Pl. das Gebiet","N"],[43,"memoria","die Erinnerung, das Gedächtnis","N"],
+[94,"magistrātus, magistrātūs m","das Amt, der Beamte","N"],[87,"prīnceps, prīncipis m","der Erste, der führende Mann; der Kaiser","N"],
+[35,"omnis, e","ganz, jeder; Pl. alle","A"],[45,"ingēns, ingentis","gewaltig, ungeheuer","A"],[43,"facilis, e","leicht","A"],
+[73,"difficilis, e","schwer, schwierig","A"],[46,"dīgnus, a, um m. Abl.","wert, würdig","A"],[37,"tūtus, a, um","sicher (geschützt)","A"],
+[48,"certus, a, um","sicher, bestimmt","A"],[71,"vērus, a, um","echt, richtig, wahr","A"],[91,"aliēnus, a, um","fremd","A"],
+[37,"commūnis, e","gemeinsam, allgemein","A"],[84,"nōbilis, e","berühmt, adelig, vornehm","A"],[35,"crūdēlis, e","grausam","A"],
+[35,"trīstis, e","traurig, unfreundlich","A"],[44,"sapiēns, sapientis","klug, weise","A"],[57,"potēns, potentis","mächtig, stark","A"],
+[44,"dīves, dīvitis","reich","A"],[44,"fēlīx, fēlīcis","glücklich, erfolgreich","A"],[44,"vetus, veteris","alt","A"],
+[75,"brevis, e","kurz","A"],[71,"maximus, a, um","der größte, sehr groß","A"],[77,"optimus, a, um","der beste, sehr gut","A"],
+[77,"melior, melius","besser","A"],[77,"māior, māius","größer","A"],[77,"minor, minus","kleiner, geringer","A"],
+[77,"plūrimī, ae, a","die meisten, sehr viele","A"],[77,"pēior, pēius","schlechter, schlimmer","A"],[66,"ferōx, ferōcis","wild, trotzig","A"],
+[82,"extrēmus, a, um","der äußerste, der letzte","A"],[63,"apertus, a, um","offen, offenkundig","A"]
+];
+
+// Grammatik nach dem Buch (WS 95–101). Übung: [Aufgabe, richtig, [falsch×3], Erklärung, Frage]
+const GT=[
+{id:'quis',ws:'WS 95',t:'Indefinitpronomen quisque',rule:`<p><b>quisque, quidque</b> = jeder, jedes</p>
+<table class="gt"><tr><th>Fall</th><th>m / f</th><th>n</th></tr><tr><td>Nom.</td><td>quisque</td><td>quidque</td></tr><tr><td>Gen.</td><td>cuiusque</td><td>cuiusque</td></tr><tr><td>Dat.</td><td>cuique</td><td>cuique</td></tr><tr><td>Akk.</td><td>quemque</td><td>quidque</td></tr><tr><td>Abl.</td><td>quōque</td><td>quōque</td></tr></table>
+<p>Es wird dekliniert wie <i>aliquis, aliquid</i>. Adjektivisch (<i>quisque, quaeque, quodque</i>) kommt es selten vor.</p>
+<p><b>Merke:</b> <i>quisque</i> steht meist <b>hinter Pronomen, Superlativen und Ordnungszahlen</b>: <i>suum cuique</i> (jedem das Seine), <i>optimus quisque</i> (gerade die Besten), <i>decimus quisque</i> (jeder zehnte).</p>
+<p><b>Falle:</b> <i>quōque</i> (Ablativ, langes ō) ist nicht <i>quoque</i> (auch)!</p>`,q:[
+['cuique','jedem',['jeden','jeder','mit jedem'],'cuique = Dativ.','Was heißt …'],
+['quemque','jeden',['jedem','jedes','von jedem'],'quemque = Akkusativ m/f.','Was heißt …'],
+['cuiusque','Genitiv',['Dativ','Akkusativ','Ablativ'],'cuiusque = Genitiv („jedes“).','Welcher Fall?'],
+['quōque (mit langem ō)','Ablativ von quisque',['das Adverb „auch“','Dativ von quisque','Nominativ Plural'],'Das Adverb „auch“ heißt quoque – mit kurzem o.','Was ist …'],
+['Suum cuique.','Jedem das Seine.',['Jeder hat das Seine.','Das Seine für alle.','Jeder gibt sein Bestes.'],'suum = das Seine, cuique = jedem.','Übersetze:'],
+['Optimus quisque rem pūblicam dēfendit.','Gerade die Besten verteidigen den Staat.',['Jeder verteidigt den besten Staat.','Der Beste verteidigt jeden Staat.','Jeder verteidigt den Staat am besten.'],'Superlativ + quisque = gerade die …','Übersetze:'],
+['Decimus quisque mīles necātus est.','Jeder zehnte Soldat wurde getötet.',['Zehn Soldaten wurden getötet.','Der zehnte Soldat wurde getötet.','Jeder Soldat wurde zehnmal getroffen.'],'Ordnungszahl + quisque = jeder zehnte.','Übersetze:'],
+['quisque steht meistens …','hinter Pronomen, Superlativen und Ordnungszahlen',['am Satzanfang','direkt vor dem Prädikat','nur nach Präpositionen'],'So steht es im Buch: suum cuique, optimus quisque, decimus quisque.','Wo?']
+]},
+{id:'zeit',ws:'WS 95',t:'Zeitverhältnisse: AcI, PC, Abl. abs.',rule:`<p>Bei satzwertigen Konstruktionen zeigt die Form das <b>Zeitverhältnis</b> zum Prädikat:</p>
+<table class="gt"><tr><th></th><th>gleichzeitig</th><th>vorzeitig</th><th>nachzeitig</th></tr>
+<tr><td>Infinitiv (AcI)</td><td>legere</td><td>lēgisse</td><td>lēctūrum esse</td></tr>
+<tr><td>Partizip (PC)</td><td>legēns</td><td>lēctus</td><td>lēctūrus</td></tr>
+<tr><td>Abl. abs.</td><td>legente</td><td>lēctō</td><td>–</td></tr></table>
+<p><i>Plīnium librōs <b>legere / lēgisse / lēctūrum esse</b> cōnstat.</i><br>= Es ist bekannt, dass Plinius Bücher <b>liest / gelesen hat / lesen wird</b>.</p>
+<p><b>Achtung Vergangenheit:</b> <i>Mārcus Claudiam diū exspectāvisse <b>scīvit</b>.</i> = Marcus <b>wusste</b>, dass Claudia lange gewartet <b>hatte</b>.</p>`,q:[
+['Plīnium librōs lēgisse cōnstat.','Es ist bekannt, dass Plinius Bücher gelesen hat.',['Es ist bekannt, dass Plinius Bücher liest.','Es ist bekannt, dass Plinius Bücher lesen wird.','Plinius weiß, dass er Bücher gelesen hat.'],'lēgisse = Inf. Perfekt → vorzeitig.','Übersetze:'],
+['Plīnium librōs lēctūrum esse omnēs sciunt.','Alle wissen, dass Plinius Bücher lesen wird.',['Alle wissen, dass Plinius Bücher liest.','Alle wissen, dass Plinius Bücher gelesen hat.','Plinius weiß, dass alle Bücher lesen.'],'lēctūrum esse = Inf. Futur → nachzeitig.','Übersetze:'],
+['Mārcus Claudiam diū exspectāre scit.','Marcus weiß, dass Claudia lange wartet.',['Marcus weiß, dass Claudia lange gewartet hat.','Marcus wartet lange auf Claudia.','Claudia weiß, dass Marcus lange wartet.'],'Inf. Präsens → gleichzeitig.','Übersetze:'],
+['Mārcus Claudiam diū exspectāvisse scīvit.','Marcus wusste, dass Claudia lange gewartet hatte.',['Marcus weiß, dass Claudia lange gewartet hat.','Marcus wusste, dass Claudia lange wartete.','Marcus wusste, dass Claudia lange warten würde.'],'Prädikat Vergangenheit + Inf. Perfekt → Plusquamperfekt im Deutschen.','Übersetze:'],
+['Plīnius librum legēns in bibliothēcā est.','Weil Plinius ein Buch liest, ist er in der Bibliothek.',['Nachdem Plinius ein Buch gelesen hat, ist er in der Bibliothek.','Plinius wird in der Bibliothek ein Buch lesen.','Das Buch des Plinius ist in der Bibliothek.'],'legēns = PPA → gleichzeitig.','Übersetze:'],
+['Plīniō librum legente aliī timent.','Während Plinius das Buch liest, haben die anderen Angst.',['Nachdem Plinius das Buch gelesen hat, haben die anderen Angst.','Plinius liest das Buch, weil die anderen Angst haben.','Die anderen fürchten Plinius und das Buch.'],'Abl. abs. mit PPA → gleichzeitig.','Übersetze:'],
+['Librō lēctō Plīnius multa cōgitat.','Nachdem das Buch gelesen worden ist, überlegt Plinius vieles.',['Während Plinius das Buch liest, überlegt er vieles.','Plinius liest das Buch, um vieles zu überlegen.','Plinius überlegt vieles über das Buch.'],'Abl. abs. mit PPP → vorzeitig, passiv.','Übersetze:'],
+['Welche Form drückt die Nachzeitigkeit aus?','lēctūrum esse',['lēgisse','legēns','legere'],'Infinitiv Futur und PFA (lēctūrus) = nachzeitig.','Frage:']
+]},
+{id:'dep',ws:'WS 96',t:'Aktiv – Passiv – Deponentien',rule:`<p><b>Deponentien</b> haben die <b>Endungen des Passivs</b>, werden aber <b>aktiv</b> übersetzt.</p>
+<table class="gt"><tr><th></th><th>Aktiv</th><th>Passiv / Deponens</th></tr><tr><td>1. Sg.</td><td>-ō / -m</td><td>-or / -r</td></tr><tr><td>2. Sg.</td><td>-s</td><td>-ris</td></tr><tr><td>3. Sg.</td><td>-t</td><td>-tur</td></tr><tr><td>1. Pl.</td><td>-mus</td><td>-mur</td></tr><tr><td>2. Pl.</td><td>-tis</td><td>-minī</td></tr><tr><td>3. Pl.</td><td>-nt</td><td>-ntur</td></tr></table>
+<p><b>Tempuszeichen:</b> Imperfekt <b>-ba-</b> · Futur <b>-b-</b> (a-/e-Konj.) oder <b>-e-</b> (andere)<br><b>Moduszeichen:</b> Konj. Präsens <b>-e-</b> (a-Konj.) / <b>-a-</b> (andere) · Konj. Imperfekt <b>-re-</b></p>
+<p><b>Perfekt:</b> PPP + esse: <i>monitus sum</i> = ich bin gemahnt worden, aber <i>veritus sum</i> = ich habe gefürchtet.</p>
+<p><i>timēbitur</i> = er wird gefürchtet werden · <i>verēbitur</i> = er wird fürchten</p>`,q:[
+['hortātur','er ermahnt',['er wird ermahnt','er hat ermahnt','ermahne!'],'Deponens: passive Form, aktive Bedeutung.'],
+['loquuntur','sie sprechen',['sie werden besprochen','sie haben gesprochen','sie sprachen'],'loquī ist ein Deponens.'],
+['secūtus est','er ist gefolgt / er folgte',['er folgt','er wurde verfolgt','er wird folgen'],'Perfekt: PPP + est, aktiv übersetzt.'],
+['mortuī sunt','sie sind gestorben',['sie wurden getötet','sie sterben','sie werden sterben'],'morī, morior, mortuus sum.'],
+['cōnābāmur','wir versuchten',['wir wurden versucht','wir versuchen','wir hatten versucht'],'-bā- = Imperfekt.'],
+['verēbitur','er wird fürchten',['er wird gefürchtet werden','er fürchtet','er fürchtete'],'-bi- = Futur; Deponens → aktiv. (timēbitur wäre „er wird gefürchtet werden“.)'],
+['timēbitur','er wird gefürchtet werden',['er wird fürchten','er fürchtet','er wurde gefürchtet'],'timēre ist KEIN Deponens → echtes Passiv.'],
+['mīrātus eram','ich hatte mich gewundert',['ich wunderte mich','ich werde mich wundern','ich bin bewundert worden'],'PPP + eram = Plusquamperfekt, aktiv.'],
+['laudātur · vincitur · hortātur · audītur','hortātur',['laudātur','vincitur','audītur'],'Nur hortārī ist Deponens; der Rest ist echtes Passiv.','Welche Form wird AKTIV übersetzt?'],
+['Fatēminī!','Gesteht!',['Ihr gesteht.','Gestehe!','Ihr wurdet gestanden.'],'Imperativ Plural der Deponentien auf -minī (fatē-re = gestehe!).']
+]},
+{id:'refl',ws:'WS 96',t:'Reflexive Bedeutung & Synonyme',rule:`<p>Das deutsche <b>„sich“</b> kann im Lateinischen verschieden ausgedrückt werden:</p>
+<table class="gt"><tr><th>Latein</th><th>Deutsch</th></tr>
+<tr><td>aktive Verben: <i>Philosophus pāce gaudet.</i></td><td>Der Philosoph freut <b>sich</b> über den Frieden.</td></tr>
+<tr><td>Passivformen: <i>Terra movētur.</i></td><td>Die Erde bewegt <b>sich</b>.</td></tr>
+<tr><td><i>Tempora mūtantur.</i></td><td>Die Zeiten ändern <b>sich</b>.</td></tr>
+<tr><td>Deponentien: <i>Plīnius in bibliothēcā morātur.</i></td><td>Plinius hält <b>sich</b> in der Bibliothek auf.</td></tr>
+<tr><td><i>Vērum dīcere vereor.</i></td><td>Ich scheue <b>mich</b>, die Wahrheit zu sagen.</td></tr></table>
+<p><b>Synonyme</b> (Deponens – aktives Verb):<br>tuērī – spectāre · rērī – exīstimāre · precārī – rogāre, ōrāre · morārī – esse</p>`,q:[
+['Terra movētur.','Die Erde bewegt sich.',['Die Erde wird bewegen.','Die Erde bewegte etwas.','Die Erde hat sich bewegt.'],'Passivform mit reflexiver Bedeutung.','Übersetze:'],
+['Tempora mūtantur.','Die Zeiten ändern sich.',['Die Zeiten ändern etwas.','Die Zeiten haben sich geändert.','Man ändert die Zeit.'],'mūtantur = Passiv → „ändern sich“.','Übersetze:'],
+['Amīcī cōnsīdunt.','Die Freunde setzen sich.',['Die Freunde werden gesetzt.','Die Freunde setzten sich.','Die Freunde sitzen.'],'cōnsīdere = sich setzen (aktives Verb!).','Übersetze:'],
+['Plīnius in bibliothēcā morātur.','Plinius hält sich in der Bibliothek auf.',['Plinius wird in der Bibliothek aufgehalten.','Plinius verlässt die Bibliothek.','Plinius hielt sich in der Bibliothek auf.'],'morārī = Deponens: sich aufhalten.','Übersetze:'],
+['Vērum dīcere vereor.','Ich scheue mich, die Wahrheit zu sagen.',['Ich werde gefürchtet, weil ich die Wahrheit sage.','Ich sage die Wahrheit ohne Furcht.','Ich verehre es, die Wahrheit zu sagen.'],'verērī = sich scheuen, fürchten.','Übersetze:'],
+['Philosophus pāce gaudet.','Der Philosoph freut sich über den Frieden.',['Der Philosoph wird durch den Frieden erfreut.','Der Philosoph freute sich über den Frieden.','Der Frieden freut den Philosophen nicht.'],'gaudēre (m. Abl.) = sich freuen über.','Übersetze:'],
+['precārī','rogāre',['spectāre','exīstimāre','esse'],'precārī – rogāre, ōrāre = bitten.','Synonym zu …'],
+['tuērī','spectāre',['rogāre','exīstimāre','esse'],'tuērī – spectāre = betrachten.','Synonym zu …'],
+['rērī','exīstimāre',['spectāre','rogāre','esse'],'rērī – exīstimāre = meinen.','Synonym zu …']
+]},
+{id:'depk',ws:'WS 97',t:'Deponentien: kons. & i-Konjugation',rule:`<p>Deponentien der kons. und i-Konjugation bilden ihre Formen wie das Passiv von <i>agere, capere, audīre</i>.</p>
+<table class="gt"><tr><th></th><th>Indikativ</th><th>Konjunktiv</th></tr>
+<tr><td>Präsens</td><td>sequor, sequeris, sequitur, sequimur, sequiminī, sequuntur</td><td>sequar, sequāris, sequātur …</td></tr>
+<tr><td>Imperfekt</td><td>sequēbar, sequēbāris, sequēbātur …</td><td>sequerer, sequerēris, sequerētur …</td></tr>
+<tr><td>Futur I</td><td>sequar, sequēris, sequētur, sequēmur, sequēminī, sequentur</td><td>–</td></tr></table>
+<p><b>Imperative</b> (eigens lernen!): <i>sequere / sequiminī</i> · <i>patere / patiminī</i> · <i>mōlīre / mōlīminī</i></p>
+<p><b>Stammformen:</b> sequī, sequor, secūtus sum · patī, patior, passus sum · mōlīrī, mōlior, mōlītus sum</p>
+<p><b>Falle:</b> <i>sequar</i> = Futur <b>oder</b> Konjunktiv Präsens (1. Sg.)</p>`,q:[
+['Sequiminī mē!','Folgt mir!',['Ihr folgt mir.','Folge mir!','Wir folgen mir.'],'sequiminī = Imperativ Plural.','Übersetze:'],
+['Patere!','Ertrage (es)!',['Du erträgst.','Ertragt!','Er litt.'],'patere = Imperativ Singular von patī.','Übersetze:'],
+['sequēbantur','sie folgten',['sie folgen','sie werden folgen','sie sind gefolgt'],'-ēba- = Imperfekt.'],
+['sequentur','sie werden folgen',['sie folgen','sie folgten','sie mögen folgen'],'-e- bei der kons. Konjugation = Futur.'],
+['sequuntur','sie folgen',['sie werden folgen','sie folgten','sie wurden verfolgt'],'Präsens 3. Pl.'],
+['sequerētur · sequētur · sequēbātur · sequitur','sequerētur',['sequētur','sequēbātur','sequitur'],'-re- = Konjunktiv Imperfekt.','Welche Form ist Konjunktiv Imperfekt?'],
+['sequar','Futur oder Konjunktiv Präsens (1. Sg.)',['nur Präsens Indikativ','Imperativ','Perfekt'],'sequar ist doppeldeutig – der Satz entscheidet.','Was kann … sein?'],
+['patī, patior, …','passus sum',['patitus sum','pātus sum','passī'],'Stammform merken: passus sum (Passion!).','Ergänze die Stammform:'],
+['Hortor tē, ut mē sequāris.','Ich fordere dich auf, mir zu folgen.',['Ich fordere dich auf, damit ich dir folge.','Du forderst mich auf, dir zu folgen.','Ich folge dir, weil du mich aufforderst.'],'sequāris = Konj. Präsens im ut-Satz.','Übersetze:']
+]},
+{id:'depp',ws:'WS 98',t:'Deponentien: Infinitive & Partizipien',rule:`<table class="gt"><tr><th></th><th>Form</th><th>Bedeutung</th></tr>
+<tr><td>Inf. Präsens</td><td>arbitrārī</td><td>glauben</td></tr><tr><td>Inf. Perfekt</td><td>arbitrātum esse</td><td>geglaubt (zu) haben</td></tr><tr><td>Inf. Futur</td><td>arbitrātūrum esse</td><td>glauben werden</td></tr>
+<tr><td>PPA</td><td>arbitrāns</td><td>einer, der glaubt</td></tr><tr><td>PPP</td><td>arbitrātus</td><td>einer, der geglaubt hat</td></tr><tr><td>PFA</td><td>arbitrātūrus</td><td>einer, der glauben wird</td></tr>
+<tr><td>Gerundium</td><td>arbitrandī, -ō, ad -um</td><td>des Glaubens …</td></tr></table>
+<p>Das <b>PPP der Deponentien</b> ist <b>aktiv</b> und meist <b>vorzeitig</b>. Drei Übersetzungen:<br><i>Plīnius diū cum Gāiō locūtus vīllam relīquit.</i><br>1. <b>Gliedsatz:</b> Nachdem Plinius lange mit Gaius gesprochen hatte, verließ er die Villa.<br>2. <b>Präpositionalausdruck:</b> Nach seinem langen Gespräch mit Gaius verließ Plinius die Villa.<br>3. <b>Beiordnung:</b> Plinius sprach lange mit Gaius und verließ dann die Villa.</p>
+<p><b>Gleichzeitig</b> übersetzt man: <i>ratus / arbitrātus</i> = in der Meinung · <i>veritus</i> = aus Furcht · <i>secūtus</i> = folgend</p>`,q:[
+['Caesar mīlitēs hortātus proelium commīsit.','Nachdem Caesar die Soldaten ermahnt hatte, lieferte er die Schlacht.',['Nachdem Caesar von den Soldaten ermahnt worden war, lieferte er die Schlacht.','Während Caesar die Soldaten ermahnte, lieferte er die Schlacht.','Caesar wollte die Soldaten ermahnen und die Schlacht liefern.'],'hortātus = PPP Deponens → aktiv, vorzeitig.','Übersetze:'],
+['Plīnius diū cum Gāiō locūtus vīllam relīquit.','Plinius sprach lange mit Gaius und verließ dann die Villa.',['Nachdem Plinius lange mit Gaius gesprochen hatte, verließ er die Villa.','Nach seinem langen Gespräch mit Gaius verließ Plinius die Villa.','Plinius verließ die Villa, um mit Gaius zu sprechen.'],'Beiordnung = zwei Hauptsätze mit „und dann“. Die anderen beiden richtigen Sätze sind Gliedsatz und Präpositionalausdruck.','Welche Übersetzung ist eine BEIORDNUNG?'],
+['Plīnius diū cum Gāiō locūtus vīllam relīquit.','Nach seinem langen Gespräch mit Gaius verließ Plinius die Villa.',['Plinius sprach lange mit Gaius und verließ dann die Villa.','Nachdem Plinius lange mit Gaius gesprochen hatte, verließ er die Villa.','Während Plinius mit Gaius sprach, verließ er die Villa.'],'Präpositionalausdruck: „Nach seinem Gespräch …“','Welche Übersetzung ist ein PRÄPOSITIONALAUSDRUCK?'],
+['Epicūrus ratus omnia ex atomīs cōnstāre timōrem mortis vīcit.','In der Meinung, dass alles aus Atomen bestehe, besiegte Epikur die Furcht vor dem Tod.',['Nachdem Epikur alles aus Atomen gebaut hatte, besiegte er den Tod.','Epikur besiegte die Atome, weil er den Tod fürchtete.','Weil alles aus Atomen besteht, fürchtete Epikur den Tod.'],'ratus = gleichzeitig: „in der Meinung“.','Übersetze:'],
+['veritus','aus Furcht',['gefürchtet worden','der Wahrheit wegen','verehrt'],'veritus wird gleichzeitig übersetzt: aus Furcht.','Wie übersetzt man meist …'],
+['arbitrātum esse','geglaubt (zu) haben',['glauben','glauben werden','einer, der glaubt'],'Inf. Perfekt der Deponentien = PPP + esse.','Was heißt …'],
+['arbitrātūrus','einer, der glauben wird',['einer, der glaubt','einer, der geglaubt hat','geglaubt werden'],'PFA → nachzeitig.','Was heißt …'],
+['Mārcus Rōmā profectus Athēnās pervēnit.','Nachdem Marcus von Rom aufgebrochen war, gelangte er nach Athen.',['Während Marcus von Rom aufbrach, gelangte er nach Athen.','Nachdem Marcus aus Rom vertrieben worden war, gelangte er nach Athen.','Um von Rom aufzubrechen, gelangte Marcus nach Athen.'],'profectus = PPP von proficīscī → aktiv, vorzeitig.','Übersetze:'],
+['Mīles ā duce laudātus gaudēbat.','Der Soldat freute sich, nachdem er vom Anführer gelobt worden war.',['Der Soldat freute sich, nachdem er den Anführer gelobt hatte.','Der Soldat freute sich, während er den Anführer lobte.','Der Soldat freute sich, um den Anführer zu loben.'],'laudāre ist KEIN Deponens → PPP passiv.','Übersetze (Achtung!):']
+]},
+{id:'fear',ws:'WS 98',t:'Fürchten: verērī, nē …',rule:`<p>Nach Ausdrücken des <b>Fürchtens</b> (<i>verērī, timēre, metuere, perīculum est</i>):</p>
+<table class="gt"><tr><th>Latein</th><th>Deutsch</th></tr><tr><td><b>nē</b> + Konj.</td><td><b>dass</b></td></tr><tr><td><b>nē nōn</b> + Konj.</td><td><b>dass nicht</b></td></tr></table>
+<p><i>Vereor, <b>nē</b> hostēs veniant.</i> = Ich fürchte, <b>dass</b> die Feinde kommen.</p>
+<p><b>Eselsbrücke:</b> Wer sich fürchtet, denkt „Bitte <b>nicht</b>!“ – deshalb <i>nē</i>.</p>`,q:[
+['Vereor, nē hostēs veniant.','Ich fürchte, dass die Feinde kommen.',['Ich fürchte, dass die Feinde nicht kommen.','Ich fürchte mich, damit die Feinde nicht kommen.','Ich fürchte die Feinde, die nicht kommen.'],'Nach Fürchten: nē = dass.','Übersetze:'],
+['Timēbat, nē amīcus nōn venīret.','Er fürchtete, dass der Freund nicht komme.',['Er fürchtete, dass der Freund komme.','Er fürchtete den Freund nicht, der kam.','Er fürchtete sich, damit der Freund nicht komme.'],'nē nōn = dass nicht.','Übersetze:'],
+['Perīculum est, nē urbs capiātur.','Es besteht die Gefahr, dass die Stadt erobert wird.',['Es besteht die Gefahr, dass die Stadt nicht erobert wird.','Die Gefahr ist, damit die Stadt nicht erobert wird.','Es besteht keine Gefahr, dass die Stadt erobert wird.'],'perīculum est, nē = es besteht die Gefahr, dass.','Übersetze:'],
+['Mīlitēs prōcessērunt, nē hostēs effugerent.','Die Soldaten rückten vor, damit die Feinde nicht entkämen.',['Die Soldaten rückten vor, dass die Feinde entkämen.','Die Soldaten fürchteten, dass die Feinde entkämen.','Die Soldaten rückten vor, obwohl die Feinde entkamen.'],'Kein Fürchten → normales nē = damit nicht.','Übersetze (Achtung!):'],
+['verērī, nē …','dass',['dass nicht','damit nicht','ob'],'Nach Fürchten heißt nē „dass“.','Was bedeutet nē nach verērī?']
+]},
+{id:'ger',ws:'WS 98 / 100',t:'Gerundium',rule:`<p>Das <b>Gerundium</b> ist ein Verb als Hauptwort: „das Lesen“. Man erkennt es am <b>-nd-</b>.</p>
+<table class="gt"><tr><th>Fall</th><th>Form</th><th>Übersetzung</th></tr>
+<tr><td>Gen.</td><td>legendī</td><td>des Lesens / zu lesen</td></tr>
+<tr><td>Akk.</td><td>ad legendum</td><td>zum Lesen / um zu lesen</td></tr>
+<tr><td>Abl.</td><td>legendō</td><td>durch das Lesen</td></tr>
+<tr><td>Abl.</td><td>in legendō</td><td>beim Lesen</td></tr></table>
+<p><i>ars scrībendī</i> = die Kunst des Schreibens · <i>cupidus discendī</i> = begierig zu lernen · <i>discendī causā</i> = um zu lernen</p>
+<p>Auch Deponentien haben ein Gerundium: <i>arbitrandī, sequendī</i>.</p>`,q:[
+['ars scrībendī','die Kunst des Schreibens',['die geschriebene Kunst','der Künstler schreibt','die Kunst muss geschrieben werden'],'Genitiv des Gerundiums.','Übersetze:'],
+['Legendō multa discimus.','Durch das Lesen lernen wir viel.',['Beim Lesen vergessen wir viel.','Wir lernen viel, um zu lesen.','Wir lesen viel, um zu lernen.'],'Abl. des Gerundiums: durch das …','Übersetze:'],
+['Ad discendum vēnī.','Ich bin zum Lernen gekommen.',['Ich bin vom Lernen gekommen.','Ich habe gelernt zu kommen.','Ich kam, obwohl ich lernte.'],'ad + Akk. des Gerundiums = zum … / um zu.','Übersetze:'],
+['Cupidus sum discendī.','Ich bin begierig zu lernen.',['Ich bin begierig, gelehrt zu werden.','Ich bin ein gieriger Schüler.','Ich lerne gierig.'],'cupidus + Gen. des Gerundiums.','Übersetze:'],
+['Discendī causā Rōmam vēnit.','Er kam nach Rom, um zu lernen.',['Er kam wegen des Lehrers nach Rom.','Er lernte in Rom, weil er kam.','Er kam aus Rom, um zu lehren.'],'Gen. + causā = um zu.','Übersetze:'],
+['In ambulandō multa cōgitābam.','Beim Spazierengehen dachte ich viel nach.',['Durch das Nachdenken ging ich spazieren.','Ich dachte viel an das Spazierengehen.','Ich ging spazieren, um nachzudenken.'],'in + Abl. des Gerundiums = beim …','Übersetze:'],
+['Woran erkennst du nd-Formen?','am -nd- (z. B. lega-nd-, audi-e-nd-)',['an der Endung -ns','an -tūrus','an der Endung -isse'],'-nd- ist das Kennzeichen von Gerundium und Gerundivum.','Frage:']
+]},
+{id:'gerv',ws:'WS 100',t:'Attributives Gerundivum',rule:`<p><b>Bildung:</b> voca-<b>nd</b>-us · mone-<b>nd</b>-us · audi-e-<b>nd</b>-us · ag-e-<b>nd</b>-us · capi-e-<b>nd</b>-us (dekliniert wie <i>bonus, a, um</i>)</p>
+<p>Das Gerundivum ist ein <b>Verbaladjektiv</b> und stimmt mit seinem Bezugswort in <b>KNG</b> überein.</p>
+<p><b>Übersetzungstrick:</b> nd-Form → Substantiv, Bezugswort → Genitivattribut:<br><i>Librō legendō</i> → „durch die Lektüre <b>des Buches</b>“</p>
+<table class="gt"><tr><th>Fall</th><th>Beispiel</th><th>Übersetzung</th></tr>
+<tr><td>Gen.</td><td>tempus librī legendī</td><td>Zeit zum Lesen eines Buches</td></tr>
+<tr><td>Gen. + causā</td><td>Epicūrī sequendī causā</td><td>um Epikur zu folgen</td></tr>
+<tr><td>Akk.</td><td>ad librum legendum</td><td>um ein Buch zu lesen / zur Lektüre</td></tr>
+<tr><td>Abl.</td><td>librō legendō</td><td>durch die Lektüre des Buches</td></tr>
+<tr><td>in + Abl.</td><td>in librō legendō</td><td>bei der Lektüre des Buches</td></tr></table>
+<p><b>Nominativ</b> (passiv, mit -wert / -lich): <i>liber legendus</i> = ein lesenswertes Buch · <i>dolor nōn ferendus</i> = ein unerträglicher Schmerz</p>`,q:[
+['Saepe tibi tempus librī legendī est.','Du hast oft Zeit zum Lesen eines Buches.',['Du musst oft ein Buch lesen.','Das Buch hat oft Zeit für dich.','Du liest oft in der Zeit eines Buches.'],'Genitiv: Zeit zum Lesen …','Übersetze:'],
+['Hic locus ad librum legendum idōneus nōn est.','Dieser Platz ist nicht geeignet, um ein Buch zu lesen.',['Dieser Platz ist nicht für ein gelesenes Buch geeignet.','An diesem Platz muss kein Buch gelesen werden.','Dieser Platz liest kein geeignetes Buch.'],'ad + Akk. = um zu / zur …','Übersetze:'],
+['Librō legendō multa discō.','Durch die Lektüre des Buches lerne ich viel.',['Ich lerne viel, um ein Buch zu lesen.','Ich lerne viele Bücher zu lesen.','Ich muss viel aus dem Buch lernen.'],'Abl.: nd-Form → Substantiv, Bezugswort → Genitiv.','Übersetze:'],
+['In librō legendō saepe rīdēbam.','Bei der Lektüre des Buches lachte ich oft.',['Im gelesenen Buch lachte ich oft.','Ich lachte oft, um das Buch zu lesen.','Ich lache oft über das Buch.'],'in + Abl. = bei der …','Übersetze:'],
+['Ego Epicūrī sequendī cupidus sum.','Ich bin begierig darauf, Epikur zu folgen.',['Epikur ist begierig, mir zu folgen.','Ich muss Epikur folgen.','Ich folge dem gierigen Epikur.'],'cupidus + Genitiv.','Übersetze:'],
+['Urbis capiendae causā hostēs vēnērunt.','Die Feinde kamen, um die Stadt zu erobern.',['Die Feinde kamen, weil die Stadt erobert war.','Die Feinde kamen aus der eroberten Stadt.','Die Stadt kam, um die Feinde zu fangen.'],'Gen. + causā = um zu.','Übersetze:'],
+['liber legendus','ein lesenswertes Buch',['ein lesendes Buch','ein gelesenes Buch','ein Buch, das lesen wird'],'Nominativ: -wert / -lich, passive Bedeutung.','Übersetze:'],
+['dolor nōn ferendus','ein unerträglicher Schmerz',['ein Schmerz, der nicht trägt','ein ertragener Schmerz','kein Schmerz'],'nōn ferendus = nicht zu ertragen → unerträglich.','Übersetze:'],
+['audīre → Gerundivum?','audiendus, a, um',['audīndus, a, um','audītus, a, um','audiēns'],'i-Konjugation: audi-e-nd-us.','Bilde:'],
+['capere → Gerundivum?','capiendus, a, um',['capendus, a, um','captus, a, um','capiēns'],'kons. Konj. (i-Erweiterung): capi-e-nd-us.','Bilde:']
+]},
+{id:'gpraed',ws:'WS 101',t:'Prädikatives Gerundivum & Dativus auctoris',rule:`<p><b>nd-Form + esse</b> = etwas <b>muss (soll)</b> getan werden:</p>
+<p><i>Hic liber Senecae <b>legendus est</b>.</i> = Dieses Buch von Seneca <b>muss gelesen werden</b>.</p>
+<p><b>Verneint</b> heißt es <b>nicht dürfen</b>:<br><i>Istī librī legendī <b>nōn</b> sunt.</i> = Diese Bücher <b>dürfen nicht</b> gelesen werden.</p>
+<p><b>Im AcI:</b> <i>Multī putant librōs Senecae legendōs esse.</i> = Viele meinen, dass man die Bücher Senecas lesen muss.</p>
+<p><b>Dativus auctoris</b> (wer es tun muss): <i>Hic liber <b>tibi</b> legendus est.</i> = <b>Du</b> musst dieses Buch lesen.</p>
+<table class="gt"><tr><th>Latein</th><th>Deutsch</th></tr><tr><td>Tibi veniendum est.</td><td>Du musst kommen.</td></tr><tr><td>Tibi veniendum nōn est.</td><td>Du darfst nicht kommen.</td></tr></table>`,q:[
+['Hic liber legendus est.','Dieses Buch muss gelesen werden.',['Dieses Buch wird gelesen.','Dieses Buch ist gelesen worden.','Dieses Buch liest man gern.'],'nd-Form + est = muss … werden.','Übersetze:'],
+['Istī librī legendī nōn sunt.','Diese Bücher dürfen nicht gelesen werden.',['Diese Bücher müssen nicht gelesen werden.','Diese Bücher werden nicht gelesen.','Diese Bücher sind nicht lesenswert.'],'Verneint = NICHT DÜRFEN (nicht: „nicht müssen“).','Übersetze (Falle!):'],
+['Hic liber tibi legendus est.','Du musst dieses Buch lesen.',['Dieses Buch muss dir vorgelesen werden.','Dieses Buch ist für dich geschrieben.','Du darfst dieses Buch lesen.'],'tibi = Dativus auctoris → „du musst“.','Übersetze:'],
+['Tibi veniendum est.','Du musst kommen.',['Du darfst kommen.','Du wirst kommen.','Zu dir muss man kommen.'],'unpersönlich mit Dativus auctoris.','Übersetze:'],
+['Tibi veniendum nōn est.','Du darfst nicht kommen.',['Du musst nicht kommen.','Du kommst nicht.','Niemand kommt zu dir.'],'Verneint = nicht dürfen.','Übersetze:'],
+['Multī putant librōs Senecae legendōs esse.','Viele meinen, dass man die Bücher Senecas lesen muss.',['Viele meinen, dass sie die Bücher Senecas gelesen haben.','Viele lesen die Bücher Senecas.','Viele meinen, dass Seneca Bücher lesen muss.'],'Gerundivum im AcI → dass man … muss.','Übersetze:'],
+['Nōbīs urbs dēfendenda est.','Wir müssen die Stadt verteidigen.',['Die Stadt muss uns verteidigen.','Wir haben die Stadt verteidigt.','Die Stadt wird von uns verteidigt.'],'nōbīs = Dativus auctoris.','Übersetze:'],
+['Mihi labōrandum est. – mihi ist …','Dativus auctoris („ich muss“)',['Dativobjekt („mir“)','Ablativ','Genitiv'],'Beim prädikativen Gerundivum = Dativ des Urhebers.','Was ist …'],
+['Cēterum cēnseō Carthāginem esse dēlendam.','Im Übrigen meine ich, dass Karthago zerstört werden muss.',['Im Übrigen meine ich, dass Karthago zerstört worden ist.','Im Übrigen zerstöre ich Karthago.','Im Übrigen meint Karthago, dass es zerstört wird.'],'Berühmter Satz von Cato: Gerundivum im AcI.','Übersetze:']
+]},
+{id:'vid',ws:'WS 101',t:'vidērī: scheinen',rule:`<p><b>vidērī, videor, vīsus sum</b> = scheinen, gelten (als)</p>
+<p><i>Caesar fortis esse <b>vidētur</b>.</i> = Caesar <b>scheint</b> tapfer zu sein.<br><i>Hostēs fūgisse <b>videntur</b>.</i> = Die Feinde <b>scheinen</b> geflohen zu sein.</p>
+<p><b>So gehst du vor:</b> 1. <i>vidētur</i> = „scheint“. 2. Subjekt im Nominativ suchen. 3. Infinitiv mit „zu“ anhängen.</p>`,q:[
+['Mārcus beātus esse vidētur.','Marcus scheint glücklich zu sein.',['Marcus sieht, dass er glücklich ist.','Marcus wird glücklich gesehen.','Man sieht Marcus, weil er glücklich ist.'],'Subjekt + vidētur + Infinitiv.','Übersetze:'],
+['Hostēs fūgisse videntur.','Die Feinde scheinen geflohen zu sein.',['Die Feinde sehen, dass sie geflohen sind.','Die Feinde scheinen zu fliehen.','Man sieht die fliehenden Feinde.'],'fūgisse = Inf. Perfekt → „geflohen zu sein“.','Übersetze:'],
+['Hic vir sapiēns vidētur.','Dieser Mann gilt als weise.',['Dieser Mann sieht einen Weisen.','Dieser Mann sieht weise.','Dieser weise Mann wird gesehen.'],'vidērī = scheinen, gelten als.','Übersetze:'],
+['Vidēris errāre.','Du scheinst dich zu irren.',['Du siehst, dass du dich irrst.','Du wirst dich irren.','Du hast dich geirrt.'],'vidēris = du scheinst.','Übersetze:']
+]}
+];
+// Grammatik-Thema pro Tag (28.11. … 8.12.)
+const GPLAN=['quis','zeit','dep','refl','depk','depp','ger','gerv','gpraed','mix','mix'];
+
+const W=NEW.map(a=>({l:a[0],la:a[1],de:a[2],h:a[3],g:'n'})).concat(REV.map(a=>({l:a[0],la:a[1],de:a[2],c:a[3],h:'',g:'r'})));
+const NN=NEW.length, CATN={K:'Kleine Wörter',V:'Verben',N:'Nomen',A:'Adjektive'}, LESS=[95,96,97,98,99,100,101,102];
+const PLAN=[['2026-11-28',95],['2026-11-29',96],['2026-11-30',97],['2026-12-01',98],['2026-12-02',99],['2026-12-03',100],['2026-12-04',101],['2026-12-05',102],['2026-12-06',0],['2026-12-07',0],['2026-12-08',0]];
+const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
+const BLOCK=15*60e3, PAUSE=5*60e3, IV=[0,10*60e3,20*3600e3,2*864e5,4*864e5];
+const MOVES=['10 Hampelmänner','Einmal durch die ganze Wohnung gehen und zurück','Ein großes Glas Wasser trinken','20 Sekunden auf einem Bein stehen, dann das andere','5 Kniebeugen und 5 Liegestütze','Fenster auf und 10 tiefe Atemzüge','Ein Kissen 20-mal hochwerfen und fangen','Ganz fest strecken: Arme hoch, auf die Zehenspitzen'];
+const FACTS=['Römische Soldaten marschierten oft rund 30 km am Tag – mit schwerem Gepäck.','Das Kolosseum in Rom bot etwa 50.000 Zuschauern Platz.','Die Römer hatten schon Fußbodenheizung: das Hypokaustum.','Juli und August sind nach Julius Caesar und Kaiser Augustus benannt.','Caesar wurde an den Iden des März 44 v. Chr. ermordet.','Der Sage nach wurde Rom 753 v. Chr. gegründet.','Römische Kinder schrieben auf Wachstafeln mit einem Griffel, dem stilus.','Pompeji wurde 79 n. Chr. beim Ausbruch des Vesuvs verschüttet.','Der Limes, die römische Grenze, verlief auch quer durch Bayern.','In den Thermen gab es Kalt-, Lau- und Warmbad: frigidarium, tepidarium, caldarium.','Das Wort Salär (Gehalt) kommt von sal, dem Salz.','Cato beendete jede Rede mit: Cēterum cēnseō Carthāginem esse dēlendam.'];
+const QUOTES=[['Repetitio est mater studiorum.','Wiederholung ist die Mutter des Lernens.'],['Per aspera ad astra.','Durch Mühsal zu den Sternen.'],['Gutta cavat lapidem.','Steter Tropfen höhlt den Stein.'],['Nōn scholae, sed vītae discimus.','Nicht für die Schule, für das Leben lernen wir.'],['Festīnā lentē.','Eile mit Weile.'],['Labor omnia vincit.','Arbeit besiegt alles.'],['Audentēs fortūna iuvat.','Den Mutigen hilft das Glück.'],['Nūlla diēs sine līneā.','Kein Tag ohne einen Strich.'],['Dum spīrō, spērō.','Solange ich atme, hoffe ich.'],['Carpe diem.','Nutze den Tag.'],['Vēnī, vīdī, vīcī.','Ich kam, sah und siegte.']];
+const PRAISE=['Veni, vidi, gewusst!','Caesar wäre stolz!','Optime!','Level up!','Bene!','Das sitzt!','Stark!','Senatsreif!'];
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=dstr(new Date());
+let todayIdx=PLAN.findIndex(p=>p[0]===today);
+if(todayIdx<0)todayIdx=today<PLAN[0][0]?0:PLAN.length-1;
+
+let st={w:{},pts:0,blocks:{},g:{},days:{},hist:{},best:0};
+try{const s=localStorage.getItem('lva8');if(s)st=Object.assign(st,JSON.parse(s))}catch(e){}
+for(const k of ['g','days','hist','blocks'])st[k]=st[k]||{};
+st.tests=st.tests||[];
+if(st.gv!==3){st.g={};st.gv=3} // neue Grammatik nach dem Buch
+const R=i=>st.w[i]||(st.w[i]=[0,0,0,0]); // Box, fällig, gesehen, Fehler
+let selDay=todayIdx, mode='day';
+
+/* ---------- Auswertung ---------- */
+const WS=[0,.4,.7,.9,1];
+const wScore=i=>{const r=st.w[i];return r&&r[2]?Math.max(.12,WS[r[0]]):0};
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+const gAll=()=>GT.flatMap(t=>t.q.map((q,k)=>t.id+':'+k));
+const gScore=k=>{const r=st.g[k];return r&&r[0]?(r[1]?.85:1):0};
+function readiness(){
+  const n=avg(W.slice(0,NN).map((w,i)=>wScore(i))), r=avg(W.slice(NN).map((w,i)=>wScore(i+NN))), g=avg(gAll().map(gScore));
+  return {n,r,g,all:Math.round(100*(.45*n+.25*r+.30*g))};
+}
+function save(){try{st.hist[today]=readiness().all;localStorage.setItem('lva8',JSON.stringify(st))}catch(e){}}
+function forecast(now){
+  const ds=Object.keys(st.hist).sort().filter(d=>d<=today);
+  const exam=new Date(2026,11,8), t=new Date(); t.setHours(0,0,0,0);
+  const left=Math.max(0,Math.round((exam-t)/864e5));
+  if(!ds.length||now===0)return null;
+  let gain;
+  if(ds.length>=2){gain=(st.hist[ds[ds.length-1]]-st.hist[ds[0]])/(ds.length-1)}
+  else gain=now;
+  gain=Math.max(gain,1.5);
+  return Math.min(100,Math.round(now+gain*left));
+}
+const MSGS=[[25,'Startphase – jeder Block zählt!'],[50,'Gut losgelegt – jetzt dranbleiben!'],[70,'Halbzeit geschafft – Lücken schließen!'],[85,'Gut vorbereitet – weiter so!'],[95,'Sehr gut vorbereitet!'],[101,'Prüfungsbereit – Legionär-Status!']];
+function ringHTML(p,big){
+  const c=2*Math.PI*52,col=p<40?'var(--bl)':p<70?'var(--or)':'var(--grd)';
+  return `<div class="ring"><svg viewBox="0 0 120 120"><defs><linearGradient id="rg${big?1:0}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8dbba2"/><stop offset="1" stop-color="#e0c38c"/></linearGradient></defs><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="13"/><circle cx="60" cy="60" r="52" fill="none" stroke="url(#rg${big?1:0})" stroke-width="13" stroke-linecap="${p>0?'round':'butt'}" stroke-dasharray="${c*p/100} ${c}"/></svg><div class="v"><b style="color:${col}">${p}%</b><small>bereit</small></div></div>`;
+}
+function readyHTML(big){
+  const r=readiness(),p=r.all,msg=MSGS.find(m=>p<m[0])[1],f=forecast(p);
+  return ringHTML(p,big)+`<div><div class="eyb">Schulaufgabe · 9. Dezember</div><h3>Du bist zu <em>${p} %</em> vorbereitet.</h3><div class="muted">${msg}</div>`+
+   (f!==null?`<div class="fore">Prognose für den 8.12.: <b>ca. ${f} %</b>, wenn du so weitermachst</div>`:`<div class="fore">Lern heute einen Block, dann gibt es eine Prognose.</div>`)+
+   (big?`<div class="rows" style="margin-top:12px"><div class="row"><span>WS 95–102</span><span class="bar c"><i style="width:${Math.round(r.n*100)}%"></i></span><span>${Math.round(r.n*100)} %</span></div><div class="row"><span>Alte Wörter</span><span class="bar"><i style="width:${Math.round(r.r*100)}%"></i></span><span>${Math.round(r.r*100)} %</span></div><div class="row"><span>Grammatik</span><span class="bar m"><i style="width:${Math.round(r.g*100)}%"></i></span><span>${Math.round(r.g*100)} %</span></div></div>`:`<button class="ghost" id="toStats" style="margin-top:10px">Alle Statistiken</button>`)+`</div>`;
+}
+
+const lessonIds=l=>W.map((w,i)=>i).filter(i=>W[i].g==='n'&&W[i].l===l);
+const chunkIds=r=>W.map((w,i)=>i).filter(i=>i>=NN&&(i-NN)%8===r);
+const sits=i=>(st.w[i]||[0])[0]>=2;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function dayIds(k){const L=PLAN[k][1];if(L)return lessonIds(L).concat(chunkIds(k));return W.map((w,i)=>i).filter(i=>!sits(i)||R(i)[1]<=Date.now())}
+function weakIds(){return W.map((w,i)=>i).filter(i=>{const r=st.w[i];return r&&r[2]&&(r[0]<=1||(r[3]>=1&&r[0]<3))})}
+function modeIds(){
+  if(mode==='day')return dayIds(selDay);
+  if(mode==='rev')return W.map((w,i)=>i).filter(i=>i>=NN);
+  if(mode==='weak')return weakIds();
+  if(mode.startsWith('L'))return lessonIds(+mode.slice(1));
+  return [];
+}
+function buildQueue(){
+  if(mode==='weak')return weakIds().sort((a,b)=>R(a)[0]-R(b)[0]||R(b)[3]-R(a)[3]);
+  const now=Date.now(), set=new Set(modeIds());
+  if(mode==='day')for(const k in st.w){const r=st.w[k];if(r[2]&&r[1]<=now&&r[0]<4)set.add(+k)}
+  const due=[],fresh=[];
+  for(const i of set){const r=R(i);if(!r[2])fresh.push(i);else if(r[1]<=now&&r[0]<4)due.push(i)}
+  due.sort((a,b)=>R(a)[0]-R(b)[0]);
+  return due.concat(shuffle(fresh));
+}
+
+/* ---------- Statistik ---------- */
+function streakDays(){
+  let n=0,d=new Date();
+  if(!(st.days[dstr(d)]||{}).a)d.setDate(d.getDate()-1);
+  while((st.days[dstr(d)]||{}).a){n++;d.setDate(d.getDate()-1)}
+  return n;
+}
+const mins=ms=>Math.round(ms/60e3);
+function gTopicDone(t){return t.q.filter((q,k)=>(st.g[t.id+':'+k]||[0])[0]).length}
+function gTopicErr(t){return t.q.reduce((s,q,k)=>s+((st.g[t.id+':'+k]||[0,0])[1]||0),0)}
+function badges(){
+  const s=W.filter((w,i)=>sits(i)).length, tb=Object.values(st.blocks).reduce((a,b)=>a+b,0), maxB=Math.max(0,...Object.values(st.blocks)), str=streakDays(), rd=readiness().all;
+  const topicOk=ids=>ids.every(id=>{const t=GT.find(x=>x.id===id);return gTopicDone(t)===t.q.length});
+  const list=[['Erster Block','1 Block geschafft',tb>=1],['Volle Ladung','3 Blöcke an einem Tag',maxB>=3],['Serie 3','3 Tage am Stück gelernt',str>=3],['Serie 5','5 Tage am Stück gelernt',str>=5],
+   ['50 sicher','50 Wörter sitzen',s>=50],['100 sicher','100 Wörter sitzen',s>=100],['200 sicher','200 Wörter sitzen',s>=200],['300 sicher','300 Wörter sitzen',s>=300],
+   ['Combo 10','10 richtig hintereinander',(st.best||0)>=10],['Combo 25','25 richtig hintereinander',(st.best||0)>=25],['1000 Punkte','1000 Punkte gesammelt',st.pts>=1000],
+   ['Deponentien-Profi','Alle Deponentien-Themen gelöst',topicOk(['dep','depk','depp'])],['nd-Meister','Gerundium & Gerundivum gelöst',topicOk(['ger','gerv','gpraed'])],['Grammatik komplett','Alle Grammatik-Themen gelöst',topicOk(GT.map(t=>t.id))],
+   ['Halbzeit','50 % bereit',rd>=50],['Generalprobe','Eine Generalprobe gemacht',st.tests.length>0],['Note 2 oder besser','In einer Generalprobe',st.tests.some(t=>t.n<=2)],['Prüfungsbereit','80 % bereit',rd>=80]];
+  for(const l of LESS)list.push(['WS '+l+' gemeistert','Alle Wörter aus WS '+l+' sitzen',lessonIds(l).every(sits)]);
+  return list;
+}
+function renderStats(){
+  $('readyBig').innerHTML=readyHTML(true);
+  const d=st.days[today]||{a:0,c:0,t:0}, all=Object.values(st.days), tot={a:0,c:0,t:0};
+  all.forEach(x=>{tot.a+=x.a;tot.c+=x.c;tot.t+=x.t});
+  const s=W.filter((w,i)=>sits(i)).length;
+  const k=[['Lernzeit heute',mins(d.t)+' min',(st.blocks[today]||0)+' Blöcke'],['Lernzeit gesamt',mins(tot.t)+' min',Object.values(st.blocks).reduce((a,b)=>a+b,0)+' Blöcke'],
+   ['Serie',streakDays()+' Tage','am Stück gelernt'],['Wörter sicher',s+'/'+W.length,'mind. 2× gewusst'],['Antworten',tot.a,'heute '+d.a],
+   ['Trefferquote',(tot.a?Math.round(tot.c/tot.a*100):0)+' %','heute '+(d.a?Math.round(d.c/d.a*100):0)+' %'],['Beste Serie',st.best||0,'richtig am Stück'],['Punkte',st.pts,'gesammelt']];
+  $('kpis').innerHTML=k.map(x=>`<div class="kpi"><small>${x[0]}</small><b>${x[1]}</b><span>${x[2]}</span></div>`).join('');
+  const days=[];for(let i=6;i>=0;i--){const dt=new Date();dt.setDate(dt.getDate()-i);days.push(dt)}
+  const mx=Math.max(10,...days.map(dt=>(st.days[dstr(dt)]||{a:0}).a));
+  $('week').innerHTML=days.map(dt=>{const x=st.days[dstr(dt)]||{a:0,c:0};return `<div class="wk"><em>${x.a?Math.round(x.c/x.a*100)+'%':''}</em><span>${x.a||''}</span><i style="height:${Math.round(x.a/mx*100)}%"></i><span>${WD[dt.getDay()]}</span></div>`}).join('');
+  const rows=LESS.map(l=>{const ids=lessonIds(l);return [`WS ${l}`,ids.filter(sits).length,ids.length]}).concat(['K','V','N','A'].map(c=>{const ids=W.map((w,i)=>i).filter(i=>W[i].c===c);return [CATN[c],ids.filter(sits).length,ids.length]}));
+  $('prog').innerHTML=rows.map(r=>`<div class="row"><span>${r[0]}</span><span class="bar"><i style="width:${Math.round(r[1]/r[2]*100)}%"></i></span><span>${r[1]}/${r[2]}</span></div>`).join('');
+  $('gprog').innerHTML=GT.map(t=>{const dn=gTopicDone(t),e=gTopicErr(t);return `<div class="row"><span>${t.ws}</span><span><span style="font-size:14px">${t.t}${e?` · <span style="color:var(--bad)">${e} Fehler</span>`:''}</span><span class="bar m" style="display:block;margin-top:4px"><i style="width:${Math.round(dn/t.q.length*100)}%"></i></span></span><span>${dn}/${t.q.length}</span></div>`}).join('');
+  const hard=W.map((w,i)=>i).filter(i=>(st.w[i]||[0,0,0,0])[3]>0).sort((a,b)=>st.w[b][3]-st.w[a][3]||st.w[a][0]-st.w[b][0]).slice(0,10);
+  $('hard').innerHTML=hard.length?hard.map(i=>`<div><span style="color:var(--ink);font-family:inherit"><b>${W[i].la}</b> – ${W[i].de}</span><span>${st.w[i][3]}× falsch</span></div>`).join(''):'<p class="muted">Noch keine Fehler gesammelt. Hier erscheinen später die Wörter, die dir am schwersten fallen.</p>';
+  const bx=[0,0,0,0,0,0];W.forEach((w,i)=>{const r=st.w[i];if(!r||!r[2])bx[0]++;else bx[r[0]+1]++});
+  const bm=Math.max(1,...bx),bn=['Neu','Fach 1','Fach 2','Fach 3','Fach 4','Gemeistert'],bc=['var(--card2)','#d9a58f','#e0c38c','#b8cf9f','#8dbba2','var(--green)'];
+  $('box6').innerHTML=bx.map((n,k)=>`<div class="bx"><b>${n}</b><i style="height:${Math.max(3,Math.round(n/bm*100))}%;background:${bc[k]}"></i><span>${bn[k]}</span></div>`).join('');
+  $('tests').innerHTML=st.tests.length?'<div class="hard">'+st.tests.slice(-6).reverse().map(t=>`<div><span style="color:var(--ink);font-size:15px">${t.d.split('-').reverse().slice(0,2).join('.')}. · ${t.r}/${t.t} richtig</span><span style="color:var(--green)">${t.p} % · Note ${t.n}</span></div>`).join('')+'</div>':'<p class="muted" style="margin:0">Noch keine Generalprobe gemacht. Du findest sie auf der Übersicht.</p>';
+  const b=badges(),on=b.filter(x=>x[2]).length;
+  $('bdgCount').textContent=`${on} von ${b.length} Abzeichen freigeschaltet`;
+  $('badges').innerHTML=b.sort((x,y)=>y[2]-x[2]).map(x=>`<div class="bdg${x[2]?' on':''}"><b>${x[2]?'★ ':'○ '}${x[0]}</b>${x[1]}</div>`).join('');
+}
+
+/* ---------- Übersicht ---------- */
+function renderHome(){
+  const exam=new Date(2026,11,9), t=new Date(); t.setHours(0,0,0,0);
+  const d=Math.round((exam-t)/864e5);
+  $('days').textContent=d>0?d+(d===1?' Tag':' Tage'):(d===0?'Heute':'–');$('hello').innerHTML=d>0?`Hallo! Noch <em>${d} ${d===1?'Tag':'Tage'}</em> bis zur Schulaufgabe.`:(d===0?'Heute ist die Schulaufgabe. <em>Viel Erfolg!</em>':'Hallo!');
+  $('dayslbl').textContent=d>=0?'bis zur Schulaufgabe':'';
+  $('readyMini').innerHTML=readyHTML(false);
+  const ts=$('toStats');if(ts)ts.onclick=()=>tab('stats');
+  $('road').innerHTML=PLAN.map((p,k)=>{
+    const dt=new Date(p[0]+'T12:00'), ids=p[1]?lessonIds(p[1]):W.map((w,i)=>i), pct=Math.round(ids.filter(sits).length/ids.length*100);
+    return `<button class="ms${k===todayIdx?' today':''}${k===selDay?' sel':''}" data-k="${k}"><small>${WD[dt.getDay()]} ${dt.getDate()}.${dt.getMonth()+1}.</small><strong>${p[1]?'WS '+p[1]:(k===8?'Lücken':'Endspurt')}</strong><span class="bar"><i style="width:${pct}%"></i></span></button>`;
+  }).join('')+`<div class="ms goal"><small>Mi 9.12.</small><strong>Prüfung</strong></div>`;
+  const p=PLAN[selDay], gt=GPLAN[selDay];
+  $('todayTitle').innerHTML=selDay===todayIdx?'Deine Aufgabe für <em>heute</em>':'Tag '+(selDay+1)+' <em>nachholen</em>';
+  $('todayText').innerHTML=(p[1]?`<p style="margin:0">Neu: <b>Wortschatz ${p[1]}</b> (${lessonIds(p[1]).length} Wörter) · Wiederholung: <b>Paket ${selDay+1}</b> (${chunkIds(selDay).length} alte Wörter)</p>`:`<p style="margin:0">Keine neuen Wörter mehr – jetzt wird alles geübt, was noch nicht sicher sitzt.</p>`)+
+    `<p style="margin:6px 0 0">Grammatik: <b>${gt==='mix'?'Alles gemischt':GT.find(x=>x.id===gt).t}</b></p>`;
+  const qd=Math.floor(new Date().setHours(0,0,0,0)/864e5)%QUOTES.length;
+  $('quote').innerHTML=`<b>${QUOTES[qd][0]}</b><span>${QUOTES[qd][1]} · Spruch des Tages</span>`;
+  const b=st.blocks[today]||0, rec=b>=3?'x':(b===1?'g':'w');
+  $('nextStep').innerHTML='<i></i>'+(rec==='x'?`<span><b>Tagesziel geschafft!</b> Wer mag: Generalprobe oder schwache Wörter.</span>`:`<span>Als Nächstes: <b>${rec==='g'?'Grammatik':'Vokabeln'}</b> – Block ${b+1} von 3</span>`);
+  $('start').className=rec==='g'?'big alt':'big';$('gstart2').className=rec==='g'?'big mg':'big alt';
+  const lt=st.tests[st.tests.length-1];
+  $('lastTest').textContent=lt?`Letzte Generalprobe: ${lt.p} % richtig – Notenprognose ${lt.n}`:'';
+  $('dots').innerHTML='Blöcke heute: '+[0,1,2].map(i=>`<span class="dot${i<b?' on':''}"></span>`).join('')+(b>=3?' <b style="color:var(--goldd)">Tagesziel geschafft!</b>':'');
+  const ms=[['day','Tagesplan'],['rev','Alle Wiederholungswörter'],['weak','Schwache Wörter']].concat(LESS.map(l=>['L'+l,'Nur WS '+l]));
+  $('modes').innerHTML=ms.map(m=>`<button class="chip${mode===m[0]?' on':''}" data-m="${m[0]}">${m[1]}</button>`).join('');
+  $('modeInfo').textContent=mode==='weak'&&!weakIds().length?'Gerade keine schwachen Wörter – sehr gut!':mode==='day'?'Empfohlen: der Plan für den gewählten Tag.':modeIds().length+' Wörter in dieser Auswahl.';
+  $('code').textContent=makeCode();
+  renderStats();renderGram();renderWords();
+}
+function tab(n){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===n));document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('on',s.id==='t-'+n));window.scrollTo(0,0)}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)tab(b.dataset.tab)});
+$('road').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;selDay=+b.dataset.k;mode='day';gsel=GPLAN[selDay];renderHome()});
+$('modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;mode=b.dataset.m;renderHome()});
+
+/* ---------- Speichercode ---------- */
+const AL='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+function makeCode(){
+  let body='',sum=0;
+  for(let i=0;i<W.length;i+=2){const a=(st.w[i]||[0])[0],b=(st.w[i+1]||[0])[0];body+=AL[a*5+b];sum+=a*(i%7+1)+b*((i+1)%7+1)}
+  return ('LVA'+AL[sum%26]+body).match(/.{1,5}/g).join(' ');
+}
+function loadCode(txt){
+  const c=txt.toUpperCase().replace(/[^A-Z]/g,'');
+  if(!c.startsWith('LVA')||c.length!==4+Math.ceil(W.length/2))return false;
+  const body=c.slice(4),bx=[];let sum=0;
+  for(let k=0;k<body.length;k++){const v=AL.indexOf(body[k]);if(v<0||v>24)return false;bx.push(Math.floor(v/5),v%5)}
+  for(let i=0;i<W.length;i++)sum+=bx[i]*(i%7+1);
+  if(AL[sum%26]!==c[3])return false;
+  const now=Date.now();st.w={};
+  for(let i=0;i<W.length;i++)if(bx[i]>0)st.w[i]=[bx[i],now,1,0];
+  save();return true;
+}
+function fullCode(){return 'LEFULL1:'+btoa(unescape(encodeURIComponent(JSON.stringify(st))))}
+function fullLoad(txt){try{const m=txt.trim().match(/LEFULL1:([A-Za-z0-9+\/=]+)/);if(!m)return false;const o=JSON.parse(decodeURIComponent(escape(atob(m[1]))));if(!o||typeof o.w!=='object')return false;st=Object.assign({w:{},pts:0,blocks:{},g:{},days:{},hist:{},best:0,tests:[]},o);for(const k of ['g','days','hist','blocks'])st[k]=st[k]||{};st.tests=st.tests||[];save();return true}catch(e){return false}}
+$('fullCopy').onclick=()=>{const c=fullCode();(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>toast('Komplett-Sicherung kopiert'),()=>{$('fullIn').value=c;$('fullIn').select();toast('Bitte den markierten Text kopieren')})};
+$('fullLoad').onclick=()=>{const v=$('fullIn').value;const ok=fullLoad(v)||loadCode(v);$('fullMsg').textContent=ok?'Alles geladen!':'Das hat nicht geklappt – bitte den ganzen Text einfügen.';if(ok)renderHome()};
+$('copy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(makeCode()).then(()=>toast('Code kopiert'),()=>toast('Kopieren ging nicht – bitte abschreiben'))};
+$('load').onclick=()=>{const ok=loadCode($('codeIn').value);$('loadMsg').textContent=ok?'Fortschritt geladen.':'Der Code stimmt nicht. Bitte genau prüfen.';if(ok)renderHome()};
+
+/* ---------- Quiz ---------- */
+let Q=[],cur=-1,blockStart=0,tick=null,warned={},streak=0,lastTs=0,kind='w';
+const show=v=>{['home','quiz','pause','done'].forEach(x=>$(x).style.display=x===v?'block':'none');window.scrollTo(0,0)};
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2600)}
+function track(ok){
+  const d=st.days[today]||(st.days[today]={a:0,c:0,t:0}),now=Date.now();
+  d.a++;if(ok)d.c++;d.t+=Math.min(now-(lastTs||now),90e3);lastTs=now;
+  if(streak>(st.best||0))st.best=streak;
+}
+let snap=null;
+function takeSnap(){const d=st.days[today]||{a:0,c:0};snap={s:W.filter((w,i)=>sits(i)).length,rd:readiness().all,a:d.a,c:d.c}}
+function sumHTML(){if(!snap)return '';const d=st.days[today]||{a:0,c:0},a=d.a-snap.a,c=d.c-snap.c;if(a<=0)return '';const s=W.filter((w,i)=>sits(i)).length,rd=readiness().all;
+  return `<div class="sum"><div><small>Antworten</small><b>${a}</b></div><div><small>Richtig</small><b>${Math.round(c/a*100)} %</b></div><div><small>Neu sicher</small><b>+${Math.max(0,s-snap.s)}</b></div><div><small>Bereitschaft</small><b>${snap.rd} → ${rd} %</b></div></div>`}
+function beginBlock(){takeSnap();blockStart=Date.now();lastTs=blockStart;warned={};streak=0;show('quiz');clearInterval(tick);tick=setInterval(updTimer,1000);updTimer()}
+function startBlock(){
+  kind='w';Q=buildQueue();
+  if(!Q.length){doneView();return}
+  beginBlock();nextCard();
+}
+function updTimer(){
+  const left=Math.max(0,BLOCK-(Date.now()-blockStart)),m=Math.ceil(left/60e3);
+  $('tfill').style.width=(100-left/BLOCK*100)+'%';
+  $('tleft').textContent=left>0?`Noch ${m} Min bis zur Pause`:'Pause nach dieser Karte';
+  $('pts').textContent=st.pts+' Punkte';
+  for(const w of [10,5,1])if(m===w&&!warned[w]&&left>0){warned[w]=1;toast(`Noch ${w} ${w===1?'Minute':'Minuten'} bis zur Pause!`)}
+}
+function distractors(i){
+  const w=W[i];
+  return shuffle(W.map((x,j)=>j).filter(j=>j!==i&&W[j].g===w.g&&W[j].de!==w.de&&(w.g==='n'||W[j].c===w.c))).slice(0,3).map(j=>W[j].de);
+}
+const STOP=new Set(['der','die','das','den','dem','des','ein','eine','einen','einem','einer','sich','etw','jdn','jdm','jds','zu','subst','pl','adv','m','f','n']);
+const normDe=t=>t.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z ]/g,' ').split(/\s+/).filter(x=>x&&!STOP.has(x)).join(' ');
+function lev(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;let p=Array.from({length:n+1},(x,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function checkAns(ans,de){
+  const targets=[];
+  for(const part of de.split(/[,;\/]/))for(const v of [part.replace(/[()]/g,''),part.replace(/\([^)]*\)/g,' '),part.replace(/[()]/g,' ')]){const t=normDe(v);if(t)targets.push(t)}
+  const neg=x=>/(^| )(un|nicht|kein)/.test(x);
+  for(const a0 of ans.split(/[,;\/]/)){
+    const a=normDe(a0);if(!a)continue;
+    for(const t of targets){
+      if(a===t)return true;
+      if(neg(a)!==neg(t))continue;
+      if(lev(a,t)<=(t.length>7?2:t.length>3?1:0))return true;
+      if(a.length>=5&&(' '+t+' ').includes(' '+a+' '))return true;
+      if(t.length>=4&&(' '+a+' ').includes(' '+t+' '))return true;
+    }
+  }
+  return false;
+}
+function nextCard(){
+  if(Date.now()-blockStart>=BLOCK){endBlock();return}
+  if(!Q.length){Q=buildQueue();if(!Q.length){clearInterval(tick);countBlock();doneView();return}}
+  cur=Q.shift();
+  const w=W[cur],r=R(cur),tag=w.g==='n'?'WS '+w.l:'Wiederholung · L '+w.l;
+  delete $('qbody').dataset.done;
+  if(r[0]<2){
+    const opts=shuffle([w.de].concat(distractors(cur)));
+    $('qbody').innerHTML=`<span class="tag">${tag}</span><div class="word">${w.la}</div><div class="muted">Was heißt das?</div><div class="opts">${opts.map((o,k)=>`<button class="opt" data-o="${k}">${o}</button>`).join('')}</div><div id="fb"></div>`;
+    $('qbody').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      if($('qbody').dataset.done)return;$('qbody').dataset.done=1;
+      const ok=opts[+b.dataset.o]===w.de;
+      $('qbody').querySelectorAll('.opt').forEach(x=>{if(opts[+x.dataset.o]===w.de)x.classList.add('right')});
+      if(!ok)b.classList.add('wrong');
+      grade(ok);feedback(ok);
+    });
+  }else{
+    $('qbody').innerHTML=`<span class="tag">${tag} · Eintippen</span><div class="word">${w.la}</div><div class="muted">Schreib die deutsche Bedeutung. Eine Bedeutung reicht.</div><form id="tf" autocomplete="off"><input id="ti" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Bedeutung eintippen" style="margin-top:14px;font-size:20px;min-height:56px"><button class="big" id="check" type="submit">Prüfen</button></form><div id="fb"></div>`;
+    setTimeout(()=>{try{$('ti').focus()}catch(e){}},50);
+    $('tf').onsubmit=ev=>{
+      ev.preventDefault();
+      const val=$('ti').value.trim();
+      if(!val){$('ti').focus();return}
+      const ok=checkAns(val,w.de);
+      $('ti').disabled=true;$('check').remove();
+      $('fb').innerHTML=`<div class="fb"><b class="k ${ok?'ok':'no'}">${ok?PRAISE[Math.floor(Math.random()*PRAISE.length)]:'Leider nicht ganz.'}</b><div>Deine Antwort: <i>${val.replace(/[<>&]/g,'')}</i></div><div><b>${w.la}</b> = ${w.de}</div>${w.h?`<div class="hint">Eselsbrücke: ${w.h}</div>`:''}<button class="big" id="next">Weiter</button>${ok?'':'<button class="ghost" id="override" style="width:100%;margin-top:8px">Ich hatte doch recht (Tippfehler / gleiche Bedeutung)</button>'}</div>`;
+      $('next').onclick=()=>{grade(ok);praise(ok);nextCard()};
+      if(!ok)$('override').onclick=()=>{grade(true);praise(true);nextCard()};
+      $('next').focus();
+    };
+  }
+}
+function grade(ok){
+  const r=R(cur),now=Date.now();r[2]=1;
+  if(ok){r[0]=Math.min(4,r[0]+1);r[1]=now+IV[r[0]];streak++;st.pts+=10+Math.min(streak,10);if(r[0]===1)Q.splice(Math.min(6,Q.length),0,cur)}
+  else{r[0]=0;r[1]=now;r[3]++;streak=0;Q.splice(Math.min(3,Q.length),0,cur)}
+  track(ok);save();updTimer();
+}
+function praise(ok){
+  if(ok&&streak>0&&streak%5===0)toast(`${streak} richtig am Stück! ${PRAISE[Math.floor(Math.random()*PRAISE.length)]}`);
+  else if(!ok)toast('Kein Problem – das kommt gleich nochmal.');
+}
+function feedback(ok){
+  const w=W[cur];
+  $('fb').innerHTML=`<div class="fb"><b class="k ${ok?'ok':'no'}">${ok?PRAISE[Math.floor(Math.random()*PRAISE.length)]:'Leider nicht – kommt gleich nochmal.'}</b><div><b>${w.la}</b> = ${w.de}</div>${w.h?`<div class="hint">Eselsbrücke: ${w.h}</div>`:''}<button class="big" id="next">Weiter</button></div>`;
+  if(ok&&streak>0&&streak%5===0)toast(`${streak} richtig am Stück!`);
+  $('next').onclick=nextCard;$('next').focus();
+}
+function countBlock(){if(Date.now()-blockStart>=5*60e3){st.blocks[today]=(st.blocks[today]||0)+1;save()}}
+let pt=null;
+function endBlock(){
+  clearInterval(tick);countBlock();show('pause');$('sum').innerHTML=sumHTML();
+  $('move').textContent=MOVES[Math.floor(Math.random()*MOVES.length)];
+  $('fact').textContent=FACTS[Math.floor(Math.random()*FACTS.length)];
+  const end=Date.now()+PAUSE;
+  const up=()=>{const l=Math.max(0,end-Date.now());$('pclock').textContent=Math.floor(l/60e3)+':'+pad(Math.floor(l/1e3)%60);if(!l){clearInterval(pt);$('pclock').textContent='Los geht’s!'}};
+  clearInterval(pt);pt=setInterval(up,1000);up();
+}
+function doneView(){
+  show('done');$('sum2').innerHTML=sumHTML();
+  const s=W.filter((w,i)=>sits(i)).length, wk=weakIds().length, btn=$('more');
+  btn.disabled=false;btn.style.opacity='';
+  if(wk){btn.textContent=`Schwache Wörter üben (${wk})`;btn.onclick=()=>{mode='weak';startBlock()}}
+  else{btn.textContent='Keine schwachen Wörter – super!';btn.disabled=true;btn.style.opacity='.5';btn.onclick=null}
+  $('doneText').textContent=(mode==='weak'?'Alle schwachen Wörter durchgearbeitet! ':'Für diese Auswahl ist gerade nichts mehr fällig. ')+`${s} von ${W.length} Wörtern sitzen schon. Die gelernten Wörter kommen in den nächsten Tagen automatisch zur Wiederholung.`;
+}
+
+/* ---------- Grammatik ---------- */
+const gKey=(t,k)=>t+':'+k;
+const G=k=>st.g[k]||(st.g[k]=[0,0]);
+const gTopic=id=>GT.find(t=>t.id===id);
+let gsel=GPLAN[selDay], GQ=[], gcur=null, gTopicNow='dep';
+function gItems(id){return id==='mix'?GT.flatMap(t=>t.q.map((q,k)=>[t.id,k])):gTopic(id).q.map((q,k)=>[id,k])}
+function buildGQ(id,all){
+  let it=gItems(id);
+  if(!all)it=it.filter(([t,k])=>!G(gKey(t,k))[0]);
+  if(id==='mix'&&!all){shuffle(it);it.sort((a,b)=>G(gKey(b[0],b[1]))[1]-G(gKey(a[0],a[1]))[1]);return it}
+  return shuffle(it);
+}
+function renderGram(){
+  const td=GPLAN[selDay];
+  $('gToday').innerHTML=(td==='mix'?'Heute dran: <b>Alles gemischt</b> – vor allem, was noch nicht sitzt.':'Heute dran: <b>'+gTopic(td).t+'</b> ('+gTopic(td).ws+')')+'<br>Ausgewählt: <b>'+(gsel==='mix'?'Alles gemischt':gTopic(gsel).t)+'</b>';
+  $('gtopics').innerHTML=GT.map(t=>{const dn=gTopicDone(t);return `<button class="gtc${gsel===t.id?' on':''}" data-g="${t.id}"><small>${t.ws}${t.id===td?' · heute':''}</small><b>${t.t}</b><span class="n">${dn}/${t.q.length}${dn===t.q.length?'<br><span style="color:var(--ok)">✓ fertig</span>':''}</span><span class="bar m"><i style="width:${Math.round(dn/t.q.length*100)}%"></i></span></button>`}).join('')+
+    `<button class="gtc${gsel==='mix'?' on':''}" data-g="mix"><small>WS 95–101</small><b>Alles gemischt</b><span class="n">${GT.reduce((s,t)=>s+gTopicDone(t),0)}/${gAll().length}</span></button>`;
+}
+function startGram(all){
+  kind='g';gTopicNow=gsel;GQ=buildGQ(gsel,all);
+  if(!GQ.length){blockStart=Date.now();gDoneView();return}
+  beginBlock();
+  if(gsel!=='mix'){
+    $('qbody').innerHTML=`<span class="tag">Grammatik · ${gTopic(gsel).ws}</span><h2 style="margin:14px 0 10px;font-size:24px">${gTopic(gsel).t}</h2><div class="rule scroll">${gTopic(gsel).rule}</div><button class="big" id="next">Los geht’s – Übungen</button>`;
+    $('next').onclick=nextGram;
+  }else nextGram();
+}
+function nextGram(){
+  if(Date.now()-blockStart>=BLOCK){endBlock();return}
+  if(!GQ.length){gDoneView();return}
+  gcur=GQ.shift();
+  const t=gTopic(gcur[0]),q=t.q[gcur[1]],opts=shuffle([q[1]].concat(q[2]));
+  delete $('qbody').dataset.done;
+  $('qbody').innerHTML=`<span class="tag">Grammatik · ${t.t}</span><div class="muted" style="margin-top:14px">${q[4]||'Was heißt das?'}</div><div class="sent">${q[0]}</div><div class="opts">${opts.map((o,k)=>`<button class="opt" data-o="${k}">${o}</button>`).join('')}</div><div id="fb"></div>`;
+  $('qbody').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if($('qbody').dataset.done)return;$('qbody').dataset.done=1;
+    const ok=opts[+b.dataset.o]===q[1],r=G(gKey(gcur[0],gcur[1]));
+    $('qbody').querySelectorAll('.opt').forEach(x=>{if(opts[+x.dataset.o]===q[1])x.classList.add('right')});
+    if(!ok){b.classList.add('wrong');r[1]++;GQ.splice(Math.min(3,GQ.length),0,gcur);streak=0}
+    else{r[0]=1;streak++;st.pts+=15+Math.min(streak,10)}
+    track(ok);save();updTimer();
+    $('fb').innerHTML=`<div class="fb"><b class="k ${ok?'ok':'no'}">${ok?PRAISE[Math.floor(Math.random()*PRAISE.length)]:'Nicht ganz – die Aufgabe kommt gleich nochmal.'}</b><div><b>Richtig:</b> ${q[1]}</div><div class="hint">${q[3]}</div><button class="big" id="next">Weiter</button><button class="ghost" id="showRule" style="width:100%;margin-top:8px">Regel nochmal ansehen</button><div class="rule scroll" id="ruleBox" style="display:none;margin-top:10px">${t.rule}</div></div>`;
+    $('next').onclick=nextGram;$('next').focus();
+    $('showRule').onclick=()=>{const rb=$('ruleBox');rb.style.display=rb.style.display==='none'?'block':'none'};
+    if(ok&&streak>0&&streak%5===0)toast(`${streak} richtig am Stück!`);
+  });
+}
+function gDoneView(){
+  clearInterval(tick);countBlock();show('done');$('sum2').innerHTML=sumHTML();
+  $('doneText').textContent=gTopicNow==='mix'?'Alle Grammatik-Aufgaben sind einmal richtig gelöst. Stark!':`Thema „${gTopic(gTopicNow).t}“ geschafft – alle Aufgaben einmal richtig.`;
+  const btn=$('more');btn.disabled=false;btn.style.opacity='';btn.textContent='Thema nochmal komplett üben';
+  btn.onclick=()=>{gsel=gTopicNow;startGram(true)};
+}
+/* ---------- Wörterliste ---------- */
+let wf='all';
+function wStat(i){const r=st.w[i];if(!r||!r[2])return [0,'neu'];if(r[0]<=1)return [1,'lernen'];if(r[0]<4)return [2,'sitzt'];return [3,'gemeistert']}
+function renderWords(){
+  const F=[['all','Alle'],['new','WS 95–102'],['rev','Wiederholung'],['weak','Schwach']];
+  $('wfilter').innerHTML=F.map(f=>`<button class="chip${wf===f[0]?' on':''}" data-f="${f[0]}">${f[1]}</button>`).join('');
+  const q=normDe($('wsearch').value||''), ql=($('wsearch').value||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const weak=new Set(weakIds());
+  const ids=W.map((w,i)=>i).filter(i=>(wf==='all'||(wf==='new'&&i<NN)||(wf==='rev'&&i>=NN)||(wf==='weak'&&weak.has(i)))&&(!ql||W[i].la.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(ql)||(q&&normDe(W[i].de).includes(q))));
+  $('wlist').innerHTML=ids.length?ids.map(i=>{const s=wStat(i);return `<div class="wr"><div><b>${W[i].la}</b><br><span>${W[i].de}</span></div><span class="st st${s[0]}">${s[1]}</span></div>`}).join(''):'<p class="muted" style="padding:10px 14px;margin:0">Nichts gefunden.</p>';
+}
+$('wsearch').addEventListener('input',renderWords);
+$('wfilter').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;wf=b.dataset.f;renderWords()});
+
+/* ---------- Generalprobe ---------- */
+let T=null;
+function noteOf(p){return p>=92?1:p>=81?2:p>=67?3:p>=50?4:p>=30?5:6}
+function startTest(){
+  kind='test';clearInterval(tick);
+  const nw=shuffle(W.map((w,i)=>i).filter(i=>i<NN)).slice(0,12).map(i=>({t:'w',i}));
+  const rv=shuffle(W.map((w,i)=>i).filter(i=>i>=NN)).slice(0,6).map(i=>({t:'w',i}));
+  const gr=shuffle(gAll()).slice(0,10).map(k=>{const [id,n]=k.split(':');return {t:'g',id,k:+n}});
+  T={items:shuffle(nw.concat(rv,gr)),pos:0,res:[],t0:Date.now()};
+  show('quiz');$('tleft').textContent='Generalprobe';$('pts').textContent='';$('tfill').style.width='0%';
+  $('qbody').innerHTML=`<span class="tag">Generalprobe</span><h2 class="ttl" style="font-size:34px">Bereit für die <em>Probe</em>?</h2><div class="rule"><p><b>${T.items.length} Aufgaben</b>: 18 Vokabeln zum Eintippen und 10 Grammatik-Aufgaben zum Auswählen.</p><p>Du bekommst <b>erst am Ende</b> Rückmeldung – wie in der echten Schulaufgabe. Danach siehst du deine Fehler und eine Notenprognose.</p><p>Nimm dir etwa 12 Minuten Zeit. Handy weg, los geht’s!</p></div><button class="big" id="next">Starten</button>`;
+  $('next').onclick=testNext;
+}
+function testNext(){
+  if(T.pos>=T.items.length)return testResult();
+  const it=T.items[T.pos];
+  $('tleft').textContent=`Frage ${T.pos+1} von ${T.items.length}`;$('tfill').style.width=Math.round(T.pos/T.items.length*100)+'%';
+  if(it.t==='w'){
+    const w=W[it.i];
+    $('qbody').innerHTML=`<span class="tag">Vokabel</span><div class="word">${w.la}</div><div class="muted">Deutsche Bedeutung eintippen</div><form id="tf" autocomplete="off"><input id="ti" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="Bedeutung" style="margin-top:14px;font-size:20px;min-height:56px"><button class="big" type="submit">Weiter</button></form><button class="ghost" id="skip" style="width:100%;margin-top:10px">Weiß ich nicht</button>`;
+    setTimeout(()=>{try{$('ti').focus()}catch(e){}},50);
+    const go=val=>{T.res.push({it,ok:!!val&&checkAns(val,w.de),ans:val});T.pos++;testNext()};
+    $('tf').onsubmit=ev=>{ev.preventDefault();const v=$('ti').value.trim();if(!v){$('ti').focus();return}go(v)};
+    $('skip').onclick=()=>go('');
+  }else{
+    const t=gTopic(it.id),q=t.q[it.k],opts=shuffle([q[1]].concat(q[2]));
+    $('qbody').innerHTML=`<span class="tag">Grammatik · ${t.ws}</span><div class="muted" style="margin-top:14px">${q[4]||'Was heißt das?'}</div><div class="sent">${q[0]}</div><div class="opts">${opts.map((o,k)=>`<button class="opt" data-o="${k}">${o}</button>`).join('')}</div>`;
+    $('qbody').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{T.res.push({it,ok:opts[+b.dataset.o]===q[1],ans:opts[+b.dataset.o]});T.pos++;testNext()});
+  }
+}
+function testResult(){
+  const n=T.res.length,r=T.res.filter(x=>x.ok).length,p=Math.round(r/n*100),note=noteOf(p),now=Date.now();
+  const wv=T.res.filter(x=>x.it.t==='w'),gv=T.res.filter(x=>x.it.t==='g');
+  for(const x of T.res){
+    if(x.it.t==='w'){const rr=R(x.it.i);if(!x.ok){rr[0]=0;rr[1]=now;rr[2]=1;rr[3]++}else if(!rr[2]){rr[0]=1;rr[1]=now+IV[1];rr[2]=1}}
+    else{const g=G(x.it.id+':'+x.it.k);if(x.ok)g[0]=1;else g[1]++}
+  }
+  const d=st.days[today]||(st.days[today]={a:0,c:0,t:0});d.a+=n;d.c+=r;d.t+=Math.min(now-T.t0,30*60e3);
+  st.tests.push({d:today,p,n:note,r,t:n});save();
+  $('tleft').textContent='Generalprobe – Ergebnis';$('tfill').style.width='100%';
+  const msg=note<=2?'Hervorragend – so kann die Schulaufgabe kommen!':note===3?'Solide! Mit den Fehlern unten wird es noch besser.':note===4?'Gute Basis – jetzt gezielt die Fehler üben.':'Noch Luft nach oben – genau dafür ist die Probe da. Üb die Fehler gleich!';
+  const wrong=T.res.filter(x=>!x.ok).map(x=>{if(x.it.t==='w'){const w=W[x.it.i];return `<div><b style="font-family:var(--serif);font-size:17px">${w.la}</b> = ${w.de}${x.ans?`<br><span class="muted">Deine Antwort: ${x.ans.replace(/[<>&]/g,'')}</span>`:''}</div>`}const q=gTopic(x.it.id).q[x.it.k];return `<div><b style="font-family:var(--serif);font-size:17px">${q[0]}</b><br>Richtig: ${q[1]}<br><span class="muted">${q[3]}</span></div>`}).join('');
+  $('qbody').innerHTML=`<span class="tag">Ergebnis</span><h2 class="ttl" style="font-size:34px">Deine <em>Generalprobe</em></h2>
+  <div class="grade" style="margin-top:16px"><div><small>Notenprognose</small><b>${note}</b></div><div><div style="font:400 24px/1.25 var(--serif)">${r} von ${n} richtig · ${p} %</div><div style="color:#c9d6cc;margin-top:4px">${msg}</div></div></div>
+  <div class="sum"><div><small>Vokabeln</small><b>${wv.filter(x=>x.ok).length}/${wv.length}</b></div><div><small>Grammatik</small><b>${gv.filter(x=>x.ok).length}/${gv.length}</b></div><div><small>Zeit</small><b>${Math.max(1,Math.round((now-T.t0)/60e3))} min</b></div></div>
+  <p class="muted">Grobe Schätzung: In der echten Schulaufgabe übersetzt du einen Text. Vokabeln und Grammatik sind dafür aber die Grundlage.</p>
+  ${wrong?`<div class="lbl" style="margin-left:0">Das schaust du dir am besten nochmal an</div><div class="wrong">${wrong}</div>`:'<p><b>Keine Fehler – perfekt!</b></p>'}
+  ${wv.some(x=>!x.ok)?'<button class="big" id="fixW">Falsche Vokabeln gleich üben</button>':''}<button class="big alt" id="toHome">Zur Übersicht</button>`;
+  const fw=$('fixW');if(fw)fw.onclick=()=>{mode='weak';startBlock()};
+  $('toHome').onclick=()=>{show('home');renderHome()};
+}
+$('testBtn').onclick=startTest;
+
+$('gtopics').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;gsel=b.dataset.g;renderGram()});
+$('gstart').onclick=()=>startGram(false);
+$('gstart2').onclick=()=>{gsel=GPLAN[selDay];startGram(false)};
+$('start').onclick=()=>startBlock();$('start2').onclick=()=>startBlock();
+$('quit').onclick=()=>{clearInterval(tick);if(kind!=='test')countBlock();show('home');renderHome()};
+$('resume').onclick=()=>{clearInterval(pt);kind==='g'?startGram(false):startBlock()};
+$('phome').onclick=()=>{clearInterval(pt);show('home');renderHome()};
+$('dhome').onclick=()=>{show('home');renderHome()};
+document.addEventListener('keydown',e=>{
+  if($('quiz').style.display!=='block')return;
+  const o=$('qbody').querySelectorAll('.opt');
+  if(/^[1-4]$/.test(e.key)&&o[+e.key-1]&&e.target.tagName!=='INPUT')o[+e.key-1].click();
+  else if((e.key==='Enter'||e.key===' ')&&e.target.tagName!=='INPUT'){const n=$('next');if(n){e.preventDefault();n.click()}}
+});
+renderHome();
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hostname.endsWith('claude.ai'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
